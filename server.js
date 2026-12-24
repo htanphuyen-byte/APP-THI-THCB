@@ -90,8 +90,9 @@ const server = http.createServer((req, res) => {
   }
 
   // Serve original PDFs if user clicks to view source PDF
-  if (req.method === 'GET' && ['/2512.Ca1.pdf', '/2512.Ca2.pdf', '/2512.Ca3.pdf'].includes(pathname)) {
-    const pdfPath = path.join(__dirname, pathname.slice(1));
+  if (req.method === 'GET' && pathname.toLowerCase().endsWith('.pdf')) {
+    const baseName = path.basename(pathname);
+    const pdfPath = path.join(__dirname, baseName);
     if (fs.existsSync(pdfPath)) {
       res.writeHead(200, { 'Content-Type': 'application/pdf' });
       return fs.createReadStream(pdfPath).pipe(res);

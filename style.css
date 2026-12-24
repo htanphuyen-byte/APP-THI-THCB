@@ -1346,3 +1346,167 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+
+/* Category / Subject Switcher (Tin Học Nâng Cao vs Tin Học Cơ Bản) */
+.category-switcher-wrap {
+  margin-bottom: 18px;
+}
+
+.category-switcher-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.cat-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: 15px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.cat-tab-btn:hover {
+  border-color: var(--primary-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.cat-tab-btn.active.cat-thnc {
+  border-color: #7c3aed;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.16);
+}
+
+.cat-tab-btn.active.cat-thcb {
+  border-color: var(--primary);
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+}
+
+.cat-tab-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.cat-tab-btn.active.cat-thnc .cat-tab-icon {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #fff;
+  border-color: transparent;
+}
+
+.cat-tab-btn.active.cat-thcb .cat-tab-icon {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  border-color: transparent;
+}
+
+.cat-tab-info {
+  flex: 1;
+}
+
+.cat-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+}
+
+.cat-tab-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.cat-tab-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.cat-tab-btn.active.cat-thnc .cat-tab-badge {
+  background: #7c3aed;
+  color: #fff;
+  border-color: #7c3aed;
+}
+
+.cat-tab-btn.active.cat-thcb .cat-tab-badge {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.cat-tab-meta {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Hero theme variant for Tin Học Nâng Cao */
+.hero-card.hero-thnc {
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+}
+
+/* Sub-group filter chips */
+.set-group-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.group-pill {
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.group-pill:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.group-pill.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}

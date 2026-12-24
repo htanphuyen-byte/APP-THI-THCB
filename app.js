@@ -1,27 +1,36 @@
-// App State & Logic for "Ôn Thi Trắc Nghiệm Tin Học - 10 Bộ Đề Cố Định"
+// App State & Logic for "Ôn Thi Trắc Nghiệm Tin Học - Cơ Bản & Nâng Cao"
 
 const app = {
   db: null,
+  activeCategory: 'thnc', // Default to new subject: Tin Học Nâng Cao ('thnc'), user can switch to 'thcb' anytime
+  activeGroupFilter: 'all',
+
   progress: {
-    setStats: {},         // { [setId]: { attempts: 0, bestScore10: 0, lastScore10: 0, lastCorrect: 0, total: 40 } }
-    wrongQuestionIds: [], // array of question IDs user got wrong
+    setStats: {},           // { [setId]: { attempts: 0, bestScore10: 0, lastScore10: 0, lastCorrect: 0, total: 40 } }
+    wrongQuestionIds: [],   // array of question IDs user got wrong
     inProgressSessions: {}, // { [setId]: { questionIds, currentIndex, userAnswers, updatedAt } }
     lastActiveSetId: null
   },
 
   // Active Quiz Session
   activeSet: null,
-  quizQuestions: [],     // Shuffled list of questions for current session
+  quizQuestions: [],
   currentIndex: 0,
-  userAnswers: {},       // { [index]: { selectedLetter, isCorrect, displayedOptions } }
+  userAnswers: {},
   shuffleOptions: false,
   resultFilter: 'all',
 
   async init() {
     await this.loadDatabase();
     await this.loadProgress();
+
+    const savedCat = localStorage.getItem('tn_active_category');
+    if (savedCat && this.db.categories && this.db.categories.some(c => c.id === savedCat)) {
+      this.activeCategory = savedCat;
+    }
+
     this.setupKeyboardShortcuts();
-    this.populateBankSetFilter();
+    this.populateBankFilters();
 
     document.getElementById('btn-home-logo').addEventListener('click', () => {
       this.showDashboard();
@@ -35,7 +44,7 @@ const app = {
       localStorage.setItem('tn_shuffle_options', String(this.shuffleOptions));
     });
 
-    // If user was right in the middle of a quiz when they refreshed or accidentally closed the tab, restore it immediately!
+    // Restore active quiz if user refreshed or accidentally closed tab mid-quiz
     if (this.progress.lastActiveSetId && this.progress.inProgressSessions[this.progress.lastActiveSetId]) {
       this.resumeSavedSession(this.progress.lastActiveSetId);
     } else {
@@ -45,7 +54,7 @@ const app = {
 
   async loadDatabase() {
     try {
-      const res = await fetch('./questions_db.json');
+      const res = await fetch('./questions_db.json?v=2');
       if (res.ok) {
         this.db = await res.json();
         return;
@@ -95,13 +104,29 @@ const app = {
     }
   },
 
-  // Save current active quiz session state so refreshing or closing tab never loses progress!
+  isFixedSetId(setId) {
+    return Boolean(this.db && this.db.sets && this.db.sets.some(s => s.id === setId));
+  },
+
+  selectCategory(catId) {
+    this.activeCategory = catId;
+    this.activeGroupFilter = 'all';
+    localStorage.setItem('tn_active_category', catId);
+    this.renderDashboard();
+  },
+
+  setGroupFilter(groupKey) {
+    this.activeGroupFilter = groupKey;
+    this.renderDashboard();
+  },
+
   saveCurrentQuizSession() {
     if (!this.activeSet || !this.quizQuestions || this.quizQuestions.length === 0) return;
     const setId = this.activeSet.id;
     this.progress.inProgressSessions[setId] = {
       setMeta: {
         id: this.activeSet.id,
+        category: this.activeSet.category || this.activeCategory,
         number: this.activeSet.number,
         title: this.activeSet.title,
         badge: this.activeSet.badge
@@ -138,6 +163,11 @@ const app = {
       return;
     }
 
+    if (foundSet.category) {
+      this.activeCategory = foundSet.category;
+      localStorage.setItem('tn_active_category', this.activeCategory);
+    }
+
     this.activeSet = foundSet;
     this.quizQuestions = saved.questionIds.map(id => this.db.questions[id]).filter(Boolean);
     this.currentIndex = Math.min(saved.currentIndex || 0, this.quizQuestions.length - 1);
@@ -153,24 +183,28 @@ const app = {
     if (wrongBadge) {
       wrongBadge.textContent = this.progress.wrongQuestionIds.length;
     }
+    if (!this.db) return;
 
-    const stats = Object.values(this.progress.setStats);
-    const completedCount = stats.filter(s => s.attempts > 0).length;
+    const catSets = this.db.sets.filter(s => (s.category || 'thcb') === this.activeCategory);
+    const catStats = catSets
+      .map(s => this.progress.setStats[s.id])
+      .filter(st => st && st.attempts > 0);
+
+    const completedCount = catStats.length;
     const elCompleted = document.getElementById('stat-completed-sets');
-    if (elCompleted) elCompleted.textContent = `${completedCount}/10`;
+    if (elCompleted) elCompleted.textContent = `${completedCount}/${catSets.length}`;
 
     const elAvg = document.getElementById('stat-avg-score');
     if (elAvg) {
       if (completedCount === 0) {
         elAvg.textContent = '--';
       } else {
-        const sum = stats.reduce((acc, s) => acc + (s.bestScore10 || 0), 0);
+        const sum = catStats.reduce((acc, s) => acc + (s.bestScore10 || 0), 0);
         elAvg.textContent = (sum / completedCount).toFixed(1);
       }
     }
   },
 
-  // Fisher-Yates shuffle
   shuffleArray(arr) {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -196,8 +230,6 @@ const app = {
   },
 
   showDashboard() {
-    // User explicitly returned to dashboard, so don't force auto-redirect on reload,
-    // but keep their inProgressSessions[setId] intact so they can click "Tiếp tục làm" anytime!
     this.progress.lastActiveSetId = null;
     this.saveProgress();
     this.setActiveNav('nav-sets');
@@ -205,24 +237,120 @@ const app = {
     this.switchView('view-dashboard');
   },
 
-  renderDashboard() {
-    this.updateHeaderBadges();
-    const grid = document.getElementById('sets-grid');
-    if (!grid || !this.db) return;
+  getSetSubGroup(set) {
+    if (set.category === 'thnc') {
+      if (set.number <= 4) return 'orig';
+      if (set.number <= 6) return 'outline';
+      if (set.number <= 10) return 'topic';
+      return 'mock';
+    } else {
+      if (set.number <= 3) return 'orig';
+      if (set.number <= 7) return 'synth';
+      return 'topic';
+    }
+  },
 
-    grid.innerHTML = this.db.sets.map(set => {
+  renderCategoryTabs() {
+    const wrap = document.getElementById('category-tabs');
+    if (!wrap || !this.db || !this.db.categories) return;
+
+    wrap.innerHTML = this.db.categories.map(cat => {
+      const isActive = cat.id === this.activeCategory;
+      const catSets = this.db.sets.filter(s => (s.category || 'thcb') === cat.id);
+      const doneCount = catSets.filter(s => this.progress.setStats[s.id] && this.progress.setStats[s.id].attempts > 0).length;
+
+      return `
+        <button class="cat-tab-btn cat-${cat.id} ${isActive ? 'active' : ''}" onclick="app.selectCategory('${cat.id}')">
+          <div class="cat-tab-icon">${cat.icon}</div>
+          <div class="cat-tab-info">
+            <div class="cat-tab-top">
+              <span class="cat-tab-title">${cat.name}</span>
+              <span class="cat-tab-badge">${cat.badge}</span>
+            </div>
+            <div class="cat-tab-meta">
+              Đã luyện: <b>${doneCount}/${catSets.length} bộ đề</b> • Nhấn để chọn chủ đề này
+            </div>
+          </div>
+        </button>
+      `;
+    }).join('');
+  },
+
+  renderHeroAndPdfs() {
+    if (!this.db || !this.db.categories) return;
+    const cat = this.db.categories.find(c => c.id === this.activeCategory) || this.db.categories[0];
+
+    const heroCard = document.getElementById('hero-card');
+    heroCard.classList.toggle('hero-thnc', cat.id === 'thnc');
+
+    document.getElementById('hero-tag').textContent = cat.id === 'thnc'
+      ? '🚀 CHỦ ĐỀ MỚI • CHỨNG CHỈ ỨNG DỤNG CNTT NÂNG CAO • CHUẨN ĐÁP ÁN 100%'
+      : '💻 CHỨNG CHỈ ỨNG DỤNG CNTT CƠ BẢN • CHUẨN ĐÁP ÁN 100%';
+    document.getElementById('hero-title').textContent = `Hệ Thống Luyện Thi ${cat.shortName}`;
+    document.getElementById('hero-desc').textContent = cat.description;
+
+    document.getElementById('stat-total-sets').textContent = cat.totalSets;
+    document.getElementById('stat-total-questions').textContent = cat.totalQuestions;
+    document.getElementById('sets-section-heading').textContent = `Danh Sách ${cat.totalSets} Bộ Đề Cố Định - ${cat.shortName}`;
+
+    document.getElementById('pdf-card-title').textContent = `📄 Tài liệu PDF gốc của chủ đề ${cat.shortName}`;
+    const pdfWrap = document.getElementById('pdf-links-container');
+    pdfWrap.innerHTML = (cat.pdfs || []).map(p =>
+      `<a href="${p.file}" target="_blank" class="pdf-btn">${this.escapeHtml(p.label)}</a>`
+    ).join('');
+  },
+
+  renderSubGroupFilters(catSets) {
+    const filterEl = document.getElementById('set-group-filters');
+    if (!filterEl) return;
+
+    const groups = this.activeCategory === 'thnc'
+      ? [
+          { key: 'all', label: `Tất cả (${catSets.length} bộ đề)` },
+          { key: 'orig', label: '📄 4 Đề Thi Gốc NC' },
+          { key: 'outline', label: '📘 2 Đề Cương Ôn Tập NC' },
+          { key: 'topic', label: '🎯 4 Bộ Chuyên Đề (Excel / Project / PPT / Word)' },
+          { key: 'mock', label: '🏆 2 Đề Thi Thử Tổng Hợp' }
+        ]
+      : [
+          { key: 'all', label: `Tất cả (${catSets.length} bộ đề)` },
+          { key: 'orig', label: '📄 3 Đề Gốc (Ca 1, Ca 2, Ca 3)' },
+          { key: 'synth', label: '📚 4 Đề Tổng Hợp Toàn Diện' },
+          { key: 'topic', label: '🎯 3 Đề Trọng Tâm & Thi Thử' }
+        ];
+
+    filterEl.innerHTML = groups.map(g =>
+      `<button class="group-pill ${this.activeGroupFilter === g.key ? 'active' : ''}" onclick="app.setGroupFilter('${g.key}')">${g.label}</button>`
+    ).join('');
+  },
+
+  renderDashboard() {
+    if (!this.db) return;
+    this.renderCategoryTabs();
+    this.renderHeroAndPdfs();
+    this.updateHeaderBadges();
+
+    const catSets = this.db.sets.filter(s => (s.category || 'thcb') === this.activeCategory);
+    this.renderSubGroupFilters(catSets);
+
+    const visibleSets = this.activeGroupFilter === 'all'
+      ? catSets
+      : catSets.filter(s => this.getSetSubGroup(s) === this.activeGroupFilter);
+
+    const grid = document.getElementById('sets-grid');
+    if (!grid) return;
+
+    grid.innerHTML = visibleSets.map(set => {
       const st = this.progress.setStats[set.id];
       const savedSession = this.progress.inProgressSessions && this.progress.inProgressSessions[set.id];
       const questions = set.questionIds.map(id => this.db.questions[id]).filter(Boolean);
 
-      // Count how many questions answered in saved session
       let answeredInSession = 0;
       if (savedSession && savedSession.userAnswers) {
         answeredInSession = Object.values(savedSession.userAnswers).filter(a => a && a.answered).length;
       }
       const hasResume = savedSession && answeredInSession > 0 && answeredInSession < set.questionIds.length;
 
-      // Count topics inside this fixed set
       const topicCounts = {};
       questions.forEach(q => {
         topicCounts[q.topic] = (topicCounts[q.topic] || 0) + 1;
@@ -257,7 +385,7 @@ const app = {
           <button class="btn-preview-set" onclick="app.startFixedSet('${set.id}', true)" title="Xáo lại câu hỏi và làm mới từ câu 1">
             🔀 Làm Mới
           </button>
-          <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách 40 câu cố định của đề này">
+          <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách câu cố định của đề này">
             👁️
           </button>
         `
@@ -265,16 +393,18 @@ const app = {
           <button class="btn-start-set" onclick="app.startFixedSet('${set.id}')">
             🔀 Vào Làm Đề (Xáo Câu)
           </button>
-          <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách 40 câu cố định của đề này">
+          <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách câu cố định của đề này">
             👁️ Xem Đề
           </button>
         `;
+
+      const prefixLabel = set.category === 'thnc' ? `Đề NC ${set.number}` : `Đề CB ${set.number}`;
 
       return `
         <article class="set-card">
           <div class="set-card-top">
             <div class="set-badges-row">
-              <span class="set-num-badge ${set.color}">📌 Đề số ${set.number} • ${set.badge}</span>
+              <span class="set-num-badge ${set.color}">📌 ${prefixLabel} • ${set.badge}</span>
               <span class="set-fixed-tag">🔒 Cố định ${set.questionIds.length} câu</span>
             </div>
             <h4 class="set-title">${set.title}</h4>
@@ -293,8 +423,6 @@ const app = {
     }).join('');
   },
 
-  // Start one of the 10 fixed exam sets
-  // Always keeps the exact fixed question set of that exam, and shuffles question order every time user clicks!
   startFixedSet(setId, confirmResetIfInProgress = false) {
     const foundSet = this.db.sets.find(s => s.id === setId);
     if (!foundSet) return;
@@ -313,8 +441,11 @@ const app = {
 
     this.closeSetPreview();
     this.activeSet = foundSet;
+    if (foundSet.category) {
+      this.activeCategory = foundSet.category;
+      localStorage.setItem('tn_active_category', this.activeCategory);
+    }
 
-    // Fetch exact fixed questions of this exam set, then shuffle their order!
     const fixedQuestions = foundSet.questionIds
       .map(id => this.db.questions[id])
       .filter(Boolean);
@@ -327,23 +458,30 @@ const app = {
     this.openQuizView();
   },
 
-  // Start custom quiz for wrong questions
   startWrongReview() {
     const wrongIds = this.progress.wrongQuestionIds;
     if (!wrongIds || wrongIds.length === 0) {
-      alert('🎉 Tuyệt vời! Hiện tại bạn chưa có câu trả lời sai nào cần ôn lại. Hãy chọn 1 trong 10 bộ đề để bắt đầu luyện tập nhé!');
+      alert('🎉 Tuyệt vời! Hiện tại bạn chưa có câu trả lời sai nào cần ôn lại. Hãy chọn một bộ đề để bắt đầu luyện tập nhé!');
       return;
     }
 
-    const questions = wrongIds.map(id => this.db.questions[id]).filter(Boolean);
+    // Prefer wrong questions in the active category if any exist, or offer all
+    const allWrongQs = wrongIds.map(id => this.db.questions[id]).filter(Boolean);
+    const catWrongQs = allWrongQs.filter(q => (q.category || 'thcb') === this.activeCategory);
+    const targetQs = catWrongQs.length > 0 ? catWrongQs : allWrongQs;
+    const catLabel = catWrongQs.length > 0
+      ? (this.activeCategory === 'thnc' ? 'Tin Học Nâng Cao' : 'Tin Học Cơ Bản')
+      : 'Tất Cả Chủ Đề';
+
     this.activeSet = {
       id: 'wrong_review',
+      category: this.activeCategory,
       number: '🔥',
-      title: `Ôn Tập Các Câu Hay Sai (${questions.length} câu)`,
+      title: `Ôn Tập Câu Hay Sai - ${catLabel} (${targetQs.length} câu)`,
       badge: 'Ôn Câu Sai'
     };
 
-    this.quizQuestions = this.shuffleArray(questions);
+    this.quizQuestions = this.shuffleArray(targetQs);
     this.currentIndex = 0;
     this.userAnswers = {};
     this.saveCurrentQuizSession();
@@ -374,7 +512,6 @@ const app = {
       items = this.shuffleArray(items);
     }
 
-    // Assign display letters A, B, C, D
     const displayed = items.map((item, idx) => ({
       displayLetter: letters[idx],
       origLetter: item.origLetter,
@@ -404,7 +541,6 @@ const app = {
     const displayedOptions = this.getDisplayedOptionsForIndex(this.currentIndex, q);
     const ansState = this.userAnswers[this.currentIndex];
 
-    // Update top counters
     document.getElementById('q-current-num').textContent = this.currentIndex + 1;
     const pct = ((this.currentIndex + 1) / total) * 100;
     document.getElementById('quiz-progress-fill').style.width = `${pct}%`;
@@ -412,12 +548,11 @@ const app = {
     this.updateLiveScoreCounters();
     this.renderQuestionDots();
 
-    // Update Question header & text
-    document.getElementById('q-topic-tag').textContent = `📌 Chủ đề: ${q.topic}`;
-    document.getElementById('q-source-tag').textContent = `Nguồn đề gốc: ${q.source} • Câu ${q.num}`;
+    const catTag = q.category === 'thnc' ? '🚀 Nâng Cao' : '💻 Cơ Bản';
+    document.getElementById('q-topic-tag').textContent = `${catTag} • ${q.topic}`;
+    document.getElementById('q-source-tag').textContent = `Nguồn: ${q.source} • Câu ${q.num}`;
     document.getElementById('q-text').textContent = `Câu ${this.currentIndex + 1}: ${q.question}`;
 
-    // Optional Image
     const imgWrap = document.getElementById('q-image-wrap');
     const imgEl = document.getElementById('q-image');
     if (q.image) {
@@ -428,7 +563,6 @@ const app = {
       imgWrap.classList.add('hidden');
     }
 
-    // Render 4 options
     const optContainer = document.getElementById('options-container');
     optContainer.innerHTML = displayedOptions.map(opt => {
       let btnClass = 'option-btn';
@@ -461,7 +595,6 @@ const app = {
       `;
     }).join('');
 
-    // Render Explanation Box if answered
     const expBox = document.getElementById('explanation-box');
     const btnNext = document.getElementById('btn-next-q');
     const btnPrev = document.getElementById('btn-prev-q');
@@ -488,7 +621,6 @@ const app = {
         `Đáp án đúng là: <strong>${correctOpt.displayLetter}. ${this.escapeHtml(correctOpt.text)}</strong>`;
       document.getElementById('exp-text').textContent = q.explanation;
 
-      // Enable Next button ONLY after current question is answered!
       btnNext.disabled = false;
       btnNext.textContent = (this.currentIndex === total - 1)
         ? '🏁 Hoàn thành & Xem kết quả →'
@@ -496,7 +628,6 @@ const app = {
       hintText.innerHTML = '✨ Đã lưu tự động! Nhấn <b>Câu tiếp theo</b> hoặc phím <b>Enter / Mũi tên phải</b> để qua câu mới.';
     } else {
       expBox.classList.add('hidden');
-      // Strictly enforce: must finish current question before moving to a new one
       btnNext.disabled = true;
       btnNext.textContent = (this.currentIndex === total - 1)
         ? '🔒 Chọn đáp án để hoàn thành'
@@ -519,12 +650,10 @@ const app = {
     ansState.selectedOrigLetter = chosenOpt.origLetter;
     ansState.isCorrect = isCorrect;
 
-    // Update wrongQuestions list
     const wrongIdx = this.progress.wrongQuestionIds.indexOf(q.id);
     if (!isCorrect && wrongIdx === -1) {
       this.progress.wrongQuestionIds.push(q.id);
     } else if (isCorrect && this.activeSet && this.activeSet.id === 'wrong_review' && wrongIdx !== -1) {
-      // Remove from wrong list if mastered in Wrong Review mode
       this.progress.wrongQuestionIds.splice(wrongIdx, 1);
     }
 
@@ -534,9 +663,7 @@ const app = {
 
   nextQuestion() {
     const ansState = this.userAnswers[this.currentIndex];
-    if (!ansState || !ansState.answered) {
-      return; // Must complete current question before advancing
-    }
+    if (!ansState || !ansState.answered) return;
 
     if (this.currentIndex < this.quizQuestions.length - 1) {
       this.currentIndex++;
@@ -556,8 +683,6 @@ const app = {
   },
 
   jumpToQuestion(targetIndex) {
-    // User can jump to any already-answered question, or the first unanswered question
-    // Cannot skip past an unanswered question!
     let firstUnanswered = 0;
     while (
       firstUnanswered < this.quizQuestions.length &&
@@ -634,13 +759,12 @@ const app = {
     const score10 = total > 0 ? Number(((correct / total) * 10).toFixed(2)) : 0;
     const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-    // Clear in-progress session for this set because it's now completed!
     if (this.activeSet) {
       this.clearSavedQuizSession(this.activeSet.id);
     }
 
-    // Save set stats if this is one of the 10 fixed sets
-    if (this.activeSet && this.activeSet.id.startsWith('de_')) {
+    // Save set stats for any fixed set (both Tin Học Cơ Bản de_* and Tin Học Nâng Cao nc_de_*)
+    if (this.activeSet && this.isFixedSetId(this.activeSet.id)) {
       const prev = this.progress.setStats[this.activeSet.id] || {
         attempts: 0,
         bestScore10: 0,
@@ -659,7 +783,6 @@ const app = {
       this.saveProgress();
     }
 
-    // Populate Result View
     document.getElementById('res-set-name').textContent = this.activeSet.title;
     document.getElementById('res-score-10').textContent = score10.toFixed(1);
     document.getElementById('res-correct').textContent = `${correct}/${total}`;
@@ -749,7 +872,7 @@ const app = {
 
   restartCurrentQuiz(reshuffle = true) {
     if (!this.activeSet) return;
-    if (this.activeSet.id.startsWith('de_')) {
+    if (this.isFixedSetId(this.activeSet.id)) {
       this.startFixedSet(this.activeSet.id, false);
     } else {
       if (reshuffle) {
@@ -771,6 +894,7 @@ const app = {
 
     this.activeSet = {
       id: 'retry_wrong_subset',
+      category: this.activeCategory,
       number: '🔥',
       title: `Làm Lại ${wrongQuestions.length} Câu Vừa Sai (${this.activeSet.title})`,
       badge: 'Luyện Câu Sai'
@@ -783,12 +907,10 @@ const app = {
   },
 
   confirmExitQuiz() {
-    // Save current state before returning to dashboard so user can resume anytime!
     this.saveCurrentQuizSession();
     this.showDashboard();
   },
 
-  // Modal Preview Fixed Set
   openSetPreview(setId) {
     const set = this.db.sets.find(s => s.id === setId);
     if (!set) return;
@@ -824,18 +946,43 @@ const app = {
     document.getElementById('modal-set-preview').classList.add('hidden');
   },
 
-  // Question Bank View (All 120 questions)
-  populateBankSetFilter() {
-    const sel = document.getElementById('bank-set-filter');
-    if (!sel || !this.db) return;
+  populateBankFilters() {
+    if (!this.db) return;
+    const catSel = document.getElementById('bank-category-filter');
+    if (catSel) {
+      catSel.value = 'all';
+    }
+    this.refreshBankSetAndTopicOptions();
+  },
 
-    const setOptions = this.db.sets.map(s =>
-      `<option value="${s.id}">📌 ${s.title} (${s.questionIds.length} câu cố định)</option>`
-    ).join('');
+  onBankCategoryChange() {
+    this.refreshBankSetAndTopicOptions();
+    this.renderQuestionBank();
+  },
 
-    sel.innerHTML = `
-      <option value="all">Tất cả 120 câu gốc (Ca 1 + Ca 2 + Ca 3)</option>
-      ${setOptions}
+  refreshBankSetAndTopicOptions() {
+    if (!this.db) return;
+    const catVal = document.getElementById('bank-category-filter').value;
+    const setSel = document.getElementById('bank-set-filter');
+    const topicSel = document.getElementById('bank-topic-filter');
+
+    const setsPool = catVal === 'all'
+      ? this.db.sets
+      : this.db.sets.filter(s => (s.category || 'thcb') === catVal);
+
+    setSel.innerHTML = `
+      <option value="all">Tất cả bộ đề (${setsPool.length} đề)</option>
+      ${setsPool.map(s => `<option value="${s.id}">📌 ${s.title} (${s.questionIds.length} câu)</option>`).join('')}
+    `;
+
+    const qPool = catVal === 'all'
+      ? this.db.questionsList
+      : this.db.questionsList.filter(q => (q.category || 'thcb') === catVal);
+
+    const topics = [...new Set(qPool.map(q => q.topic))];
+    topicSel.innerHTML = `
+      <option value="all">Tất cả mảng kiến thức (${topics.length} mảng)</option>
+      ${topics.map(t => `<option value="${t}">${t}</option>`).join('')}
     `;
   },
 
@@ -843,6 +990,11 @@ const app = {
     this.progress.lastActiveSetId = null;
     this.saveProgress();
     this.setActiveNav('nav-bank');
+    const catSel = document.getElementById('bank-category-filter');
+    if (catSel) {
+      catSel.value = this.activeCategory;
+      this.refreshBankSetAndTopicOptions();
+    }
     this.renderQuestionBank();
     this.switchView('view-bank');
   },
@@ -850,10 +1002,14 @@ const app = {
   renderQuestionBank() {
     if (!this.db) return;
     const keyword = (document.getElementById('bank-search-input').value || '').trim().toLowerCase();
+    const catFilter = document.getElementById('bank-category-filter').value;
     const setFilter = document.getElementById('bank-set-filter').value;
     const topicFilter = document.getElementById('bank-topic-filter').value;
 
     let pool = this.db.questionsList;
+    if (catFilter !== 'all') {
+      pool = pool.filter(q => (q.category || 'thcb') === catFilter);
+    }
     if (setFilter !== 'all') {
       const foundSet = this.db.sets.find(s => s.id === setFilter);
       if (foundSet) {
@@ -864,7 +1020,7 @@ const app = {
     const filtered = pool.filter(q => {
       if (topicFilter !== 'all' && q.topic !== topicFilter) return false;
       if (!keyword) return true;
-      const haystack = `${q.question} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.explanation} ${q.source}`.toLowerCase();
+      const haystack = `${q.question} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.explanation} ${q.source} ${q.topic}`.toLowerCase();
       return haystack.includes(keyword);
     });
 
@@ -880,11 +1036,13 @@ const app = {
         </div>`;
       }).join('');
 
+      const catTag = q.category === 'thnc' ? '🚀 Nâng Cao' : '💻 Cơ Bản';
+
       return `
         <div class="review-item item-correct">
           <div class="ri-top">
-            <span class="q-topic-tag">#${idx + 1} • ${q.topic}</span>
-            <span class="q-source-tag">Đề gốc: ${q.source} • Câu ${q.num}</span>
+            <span class="q-topic-tag">#${idx + 1} • ${catTag} • ${q.topic}</span>
+            <span class="q-source-tag">Nguồn: ${q.source} • Câu ${q.num}</span>
           </div>
           <div class="ri-qtitle">${this.escapeHtml(q.question)}</div>
           ${q.image ? `<div class="q-image-wrap"><img src="${q.image.startsWith('/') ? '.' + q.image : q.image}" alt="Hình minh họa" /></div>` : ''}
@@ -914,13 +1072,11 @@ const app = {
       const quizView = document.getElementById('view-quiz');
       if (!quizView || quizView.classList.contains('hidden')) return;
 
-      // Ignore if typing in input
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
 
       const key = e.key.toUpperCase();
       const ansState = this.userAnswers[this.currentIndex];
 
-      // Answer selection keys: A, B, C, D or 1, 2, 3, 4
       if (!ansState || !ansState.answered) {
         const keyMap = { 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D', '1': 'A', '2': 'B', '3': 'C', '4': 'D' };
         if (keyMap[key]) {
@@ -929,7 +1085,6 @@ const app = {
           return;
         }
       } else {
-        // Already answered current question: Enter, Space, or ArrowRight moves to next question
         if (e.key === 'Enter' || e.key === 'ArrowRight' || e.key === ' ') {
           e.preventDefault();
           this.nextQuestion();
