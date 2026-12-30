@@ -1390,6 +1390,12 @@ body {
   box-shadow: var(--shadow-md);
 }
 
+.cat-tab-btn.active.cat-ltnc {
+  border-color: #0891b2;
+  background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%);
+  box-shadow: 0 6px 18px rgba(8, 145, 178, 0.16);
+}
+
 .cat-tab-btn.active.cat-thnc {
   border-color: #7c3aed;
   background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
@@ -1413,6 +1419,12 @@ body {
   font-size: 24px;
   background: var(--surface-alt);
   border: 1px solid var(--border);
+}
+
+.cat-tab-btn.active.cat-ltnc .cat-tab-icon {
+  background: linear-gradient(135deg, #0891b2, #0e7490);
+  color: #fff;
+  border-color: transparent;
 }
 
 .cat-tab-btn.active.cat-thnc .cat-tab-icon {
@@ -1456,6 +1468,12 @@ body {
   border: 1px solid var(--border);
 }
 
+.cat-tab-btn.active.cat-ltnc .cat-tab-badge {
+  background: #0891b2;
+  color: #fff;
+  border-color: #0891b2;
+}
+
 .cat-tab-btn.active.cat-thnc .cat-tab-badge {
   background: #7c3aed;
   color: #fff;
@@ -1474,9 +1492,63 @@ body {
   font-weight: 500;
 }
 
-/* Hero theme variant for Tin Học Nâng Cao */
+/* Hero theme variants */
+.hero-card.hero-ltnc {
+  background: linear-gradient(135deg, #164e63 0%, #0e7490 55%, #0891b2 100%);
+}
+
 .hero-card.hero-thnc {
   background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%);
+}
+
+/* Status Filter Pills (Chưa làm / Đang làm dở / Đã làm rồi) */
+.set-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.status-pill {
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.status-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.status-pill.st-all.active {
+  background: var(--text);
+  color: #fff;
+  border-color: var(--text);
+}
+
+.status-pill.st-todo.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.status-pill.st-progress.active {
+  background: var(--warning);
+  color: #fff;
+  border-color: var(--warning);
+}
+
+.status-pill.st-done.active {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--success);
 }
 
 /* Sub-group filter chips */
@@ -1484,7 +1556,187 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+/* Sections separating In Progress / Todo / Done */
+.sets-sections-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+
+.sets-section-block {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px 6px;
+}
+
+.sets-section-block.sec-progress {
+  border-color: var(--warning-border);
+  background: #fffdf5;
+}
+
+.sets-section-block.sec-todo {
+  border-color: var(--primary-border);
+  background: #f8fbff;
+}
+
+.sets-section-block.sec-done {
+  border-color: var(--success-border);
+  background: #f5fcf7;
+}
+
+.sets-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.sets-section-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sets-section-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.sec-progress .sets-section-title { color: #b45309; }
+.sec-todo .sets-section-title { color: #1d4ed8; }
+.sec-done .sets-section-title { color: #15803d; }
+
+.sets-section-desc {
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Explicit Type Pill & Status Badge on Set Cards */
+.set-type-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.set-type-pill.type-ltnc {
+  background: #cffafe;
+  color: #0e7490;
+  border: 1px solid #67e8f9;
+}
+
+.set-type-pill.type-thcb {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.set-type-pill.type-thnc {
+  background: #ede9fe;
+  color: #5b21b6;
+  border: 1px solid #c4b5fd;
+}
+
+.set-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.set-status-badge.badge-todo {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.set-status-badge.badge-progress {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.set-status-badge.badge-done {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+/* Distinct Card Borders by Status */
+.set-card.status-in-progress {
+  border-left: 5px solid var(--warning);
+  border-color: var(--warning-border);
+  border-left-color: var(--warning);
+}
+
+.set-card.status-done {
+  border-left: 5px solid var(--success);
+  border-color: var(--success-border);
+  border-left-color: var(--success);
+  background: #fbfffc;
+}
+
+.set-card.status-todo {
+  border-left: 5px solid var(--primary);
+}
+
+.btn-start-set.btn-continue {
+  background: var(--warning);
+}
+
+.btn-start-set.btn-continue:hover {
+  background: #b45309;
+}
+
+.btn-start-set.btn-retry {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1.5px solid #86efac;
+}
+
+.btn-start-set.btn-retry:hover {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.empty-section-state {
+  background: var(--surface);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 16px;
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.empty-section-state strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 4px;
 }
 
 .group-pill {

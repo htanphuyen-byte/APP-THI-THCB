@@ -7,11 +7,22 @@
   },
   "categories": [
     {
+      "id": "ltnc",
+      "name": "Đề Lý Thuyết Nâng Cao",
+      "shortName": "Đề Lý Thuyết Nâng Cao",
+      "icon": "📘",
+      "badge": "MỚI • 60 Câu • 4 Đề",
+      "description": "Bộ đề được trích xuất từ thư mục lythuyet_update (3 đề thi thực tế 40 câu: ketquade1, ketquade2, ketquade3 — gồm Excel 2010, PowerPoint 2010, MS Project 2010, Word 2010). Toàn bộ đáp án đã được kiểm tra lại chuẩn xác 100% kèm giải thích lý thuyết chi tiết (không lấy theo lựa chọn khoanh nhầm trên ảnh).",
+      "totalQuestions": 60,
+      "totalSets": 4,
+      "pdfs": []
+    },
+    {
       "id": "thnc",
-      "name": "Tin Học Nâng Cao (UDCNTT NC)",
-      "shortName": "Tin Học Nâng Cao",
+      "name": "Đề Nâng Cao",
+      "shortName": "Đề Nâng Cao",
       "icon": "🚀",
-      "badge": "MỚI • 228 Câu • 12 Bộ Đề",
+      "badge": "MỚI • 228 Câu • 12 Đề",
       "description": "Tổng hợp đầy đủ 100% câu hỏi từ 4 Đề thi thực tế CNTT Nâng Cao (NC07092025, NC14092024, NC22062024, NC24122023) và Đề cương Ôn tập CNTT Nâng cao (Excel NC, MS Project, PowerPoint NC, Word NC).",
       "totalQuestions": 228,
       "totalSets": 12,
@@ -40,10 +51,10 @@
     },
     {
       "id": "thcb",
-      "name": "Tin Học Cơ Bản (UDCNTT CB)",
-      "shortName": "Tin Học Cơ Bản",
+      "name": "Đề Thi THCB",
+      "shortName": "Đề Thi THCB",
       "icon": "💻",
-      "badge": "120 Câu • 10 Bộ Đề",
+      "badge": "120 Câu • 10 Đề",
       "description": "Tổng hợp đầy đủ 120 câu hỏi từ 3 Ca thi gốc Tin Học Cơ Bản (2512.Ca1.pdf, 2512.Ca2.pdf, 2512.Ca3.pdf) được chia thành 10 bộ đề cố định (MS Word, MS Excel, MS PowerPoint, Kiến thức máy tính).",
       "totalQuestions": 120,
       "totalSets": 10,
@@ -67,9 +78,9 @@
     {
       "id": "de_1",
       "number": 1,
-      "title": "Bộ Đề 01 - Chuẩn Gốc Ca 1 (2512.Ca1)",
+      "title": "Đề Thi THCB 01 - Chuẩn Gốc Ca 1 (2512.Ca1)",
       "subtitle": "40 câu nguyên bản đề thi Ca 1 (Word, Excel, Cơ bản, PowerPoint)",
-      "badge": "Đề Gốc Ca 1",
+      "badge": "Đề Thi THCB",
       "color": "blue",
       "questionIds": [
         "ca1_01",
@@ -118,9 +129,9 @@
     {
       "id": "de_2",
       "number": 2,
-      "title": "Bộ Đề 02 - Chuẩn Gốc Ca 2 (2512.Ca2)",
+      "title": "Đề Thi THCB 02 - Chuẩn Gốc Ca 2 (2512.Ca2)",
       "subtitle": "40 câu nguyên bản đề thi Ca 2 (Word, Excel, PowerPoint, Cơ bản)",
-      "badge": "Đề Gốc Ca 2",
+      "badge": "Đề Thi THCB",
       "color": "indigo",
       "questionIds": [
         "ca2_01",
@@ -169,9 +180,9 @@
     {
       "id": "de_3",
       "number": 3,
-      "title": "Bộ Đề 03 - Chuẩn Gốc Ca 3 (2512.Ca3)",
+      "title": "Đề Thi THCB 03 - Chuẩn Gốc Ca 3 (2512.Ca3)",
       "subtitle": "40 câu nguyên bản đề thi Ca 3 (Cơ bản, Excel, Word, PowerPoint)",
-      "badge": "Đề Gốc Ca 3",
+      "badge": "Đề Thi THCB",
       "color": "violet",
       "questionIds": [
         "ca3_01",
@@ -220,9 +231,9 @@
     {
       "id": "de_4",
       "number": 4,
-      "title": "Bộ Đề 04 - Tổng Hợp Toàn Diện (Phần 1/4)",
+      "title": "Đề Thi THCB 04 - Tổng Hợp Toàn Diện (Phần 1/4)",
       "subtitle": "40 câu cố định phân bổ đều 3 bộ đề gốc (Đảm bảo phủ kín 100% câu hỏi)",
-      "badge": "Tổng Hợp 1",
+      "badge": "Đề Thi THCB",
       "color": "emerald",
       "questionIds": [
         "ca2_38",
@@ -271,9 +282,9 @@
     {
       "id": "de_5",
       "number": 5,
-      "title": "Bộ Đề 05 - Tổng Hợp Toàn Diện (Phần 2/4)",
+      "title": "Đề Thi THCB 05 - Tổng Hợp Toàn Diện (Phần 2/4)",
       "subtitle": "40 câu cố định phân bổ đều 3 bộ đề gốc (Đảm bảo phủ kín 100% câu hỏi)",
-      "badge": "Tổng Hợp 2",
+      "badge": "Đề Thi THCB",
       "color": "emerald",
       "questionIds": [
         "ca2_32",
@@ -322,9 +333,9 @@
     {
       "id": "de_6",
       "number": 6,
-      "title": "Bộ Đề 06 - Tổng Hợp Toàn Diện (Phần 3/4)",
+      "title": "Đề Thi THCB 06 - Tổng Hợp Toàn Diện (Phần 3/4)",
       "subtitle": "40 câu cố định phân bổ đều 3 bộ đề gốc (Đảm bảo phủ kín 100% câu hỏi)",
-      "badge": "Tổng Hợp 3",
+      "badge": "Đề Thi THCB",
       "color": "emerald",
       "questionIds": [
         "ca2_25",
@@ -373,9 +384,9 @@
     {
       "id": "de_7",
       "number": 7,
-      "title": "Bộ Đề 07 - Tổng Hợp Toàn Diện (Phần 4/4)",
+      "title": "Đề Thi THCB 07 - Tổng Hợp Toàn Diện (Phần 4/4)",
       "subtitle": "40 câu cố định phân bổ đều 3 bộ đề gốc (Đảm bảo phủ kín 100% câu hỏi)",
-      "badge": "Tổng Hợp 4",
+      "badge": "Đề Thi THCB",
       "color": "emerald",
       "questionIds": [
         "ca3_09",
@@ -424,9 +435,9 @@
     {
       "id": "de_8",
       "number": 8,
-      "title": "Bộ Đề 08 - Trọng Tâm MS Word & Kiến Thức Máy Tính",
+      "title": "Đề Thi THCB 08 - Trọng Tâm MS Word & Máy Tính",
       "subtitle": "40 câu cố định chuyên sâu về Soạn thảo Word, Phần cứng, Mạng & Bảo mật",
-      "badge": "Word & Cơ Bản",
+      "badge": "Đề Thi THCB",
       "color": "amber",
       "questionIds": [
         "ca1_21",
@@ -475,9 +486,9 @@
     {
       "id": "de_9",
       "number": 9,
-      "title": "Bộ Đề 09 - Trọng Tâm MS Excel & MS PowerPoint",
+      "title": "Đề Thi THCB 09 - Trọng Tâm MS Excel & PowerPoint",
       "subtitle": "40 câu cố định chuyên sâu về Công thức, Hàm Excel & Thiết kế Trình chiếu",
-      "badge": "Excel & PPT",
+      "badge": "Đề Thi THCB",
       "color": "rose",
       "questionIds": [
         "ca1_33",
@@ -526,9 +537,9 @@
     {
       "id": "de_10",
       "number": 10,
-      "title": "Bộ Đề 10 - Thi Thử Tổng Hợp Chuẩn Cấu Trúc",
+      "title": "Đề Thi THCB 10 - Thi Thử Tổng Hợp Chuẩn Cấu Trúc",
       "subtitle": "40 câu cố định chọn lọc cân đối (10 Word + 10 Excel + 10 PowerPoint + 10 Máy tính)",
-      "badge": "Thi Thử Chuẩn",
+      "badge": "Đề Thi THCB",
       "color": "cyan",
       "questionIds": [
         "ca2_06",
@@ -578,9 +589,9 @@
       "id": "nc_de_1",
       "category": "thnc",
       "number": 1,
-      "title": "Đề NC 01 - Đề Thi Gốc 07/09/2025 (NC07092025C2908)",
+      "title": "Đề Nâng Cao 01 - Đề Gốc 07/09/2025 (NC07092025C2908)",
       "subtitle": "40 câu nguyên bản đề thi CNTT Nâng Cao (10 Excel + 10 Project + 10 PPT + 10 Word)",
-      "badge": "Đề Gốc 09/2025",
+      "badge": "Đề Nâng Cao",
       "color": "rose",
       "questionIds": [
         "nc1_01",
@@ -629,9 +640,9 @@
       "id": "nc_de_2",
       "category": "thnc",
       "number": 2,
-      "title": "Đề NC 02 - Đề Thi Gốc 14/09/2024 (NC14092024C10914)",
+      "title": "Đề Nâng Cao 02 - Đề Gốc 14/09/2024 (NC14092024C10914)",
       "subtitle": "40 câu nguyên bản đề thi CNTT Nâng Cao (10 Excel + 10 Project + 10 PPT + 10 Word)",
-      "badge": "Đề Gốc 09/2024",
+      "badge": "Đề Nâng Cao",
       "color": "amber",
       "questionIds": [
         "nc2_01",
@@ -680,9 +691,9 @@
       "id": "nc_de_3",
       "category": "thnc",
       "number": 3,
-      "title": "Đề NC 03 - Đề Thi Gốc 22/06/2024 (NC22062024C1622)",
+      "title": "Đề Nâng Cao 03 - Đề Gốc 22/06/2024 (NC22062024C1622)",
       "subtitle": "40 câu nguyên bản đề thi CNTT Nâng Cao (10 Excel + 10 Project + 10 PPT + 10 Word)",
-      "badge": "Đề Gốc 06/2024",
+      "badge": "Đề Nâng Cao",
       "color": "violet",
       "questionIds": [
         "nc3_01",
@@ -731,9 +742,9 @@
       "id": "nc_de_4",
       "category": "thnc",
       "number": 4,
-      "title": "Đề NC 04 - Đề Thi Gốc 24/12/2023 (NC24122023C11224)",
+      "title": "Đề Nâng Cao 04 - Đề Gốc 24/12/2023 (NC24122023C11224)",
       "subtitle": "40 câu nguyên bản đề thi CNTT Nâng Cao (10 Excel + 10 Project + 10 PPT + 10 Word)",
-      "badge": "Đề Gốc 12/2023",
+      "badge": "Đề Nâng Cao",
       "color": "indigo",
       "questionIds": [
         "nc4_01",
@@ -782,9 +793,9 @@
       "id": "nc_de_5",
       "category": "thnc",
       "number": 5,
-      "title": "Đề NC 05 - Đề Cương Ôn Tập NC (Word & PowerPoint)",
+      "title": "Đề Nâng Cao 05 - Đề Cương Ôn Tập (Word & PowerPoint)",
       "subtitle": "32 câu cố định từ file Ôn trắc nghiệm CNTT Nâng Cao (20 Word NC + 12 Trình chiếu NC)",
-      "badge": "Đề Cương Phần 1",
+      "badge": "Đề Nâng Cao",
       "color": "blue",
       "questionIds": [
         "on_w01",
@@ -825,9 +836,9 @@
       "id": "nc_de_6",
       "category": "thnc",
       "number": 6,
-      "title": "Đề NC 06 - Đề Cương Ôn Tập NC (Excel & MS Project)",
+      "title": "Đề Nâng Cao 06 - Đề Cương Ôn Tập (Excel & MS Project)",
       "subtitle": "36 câu cố định từ file Ôn trắc nghiệm CNTT Nâng Cao (20 Excel NC + 16 MS Project)",
-      "badge": "Đề Cương Phần 2",
+      "badge": "Đề Nâng Cao",
       "color": "emerald",
       "questionIds": [
         "on_e01",
@@ -872,9 +883,9 @@
       "id": "nc_de_7",
       "category": "thnc",
       "number": 7,
-      "title": "Đề NC 07 - Chuyên Đề MS Excel Nâng Cao",
+      "title": "Đề Nâng Cao 07 - Chuyên Đề MS Excel Nâng Cao",
       "subtitle": "40 câu cố định chuyên sâu Công thức mảng, PivotTable, Sparklines, Data Validation & Form",
-      "badge": "Chuyên Đề Excel NC",
+      "badge": "Đề Nâng Cao",
       "color": "emerald",
       "questionIds": [
         "nc1_01",
@@ -923,9 +934,9 @@
       "id": "nc_de_8",
       "category": "thnc",
       "number": 8,
-      "title": "Đề NC 08 - Chuyên Đề MS Project (Quản Lý Dự Án)",
+      "title": "Đề Nâng Cao 08 - Chuyên Đề MS Project (Quản Lý Dự Án)",
       "subtitle": "40 câu cố định chuyên sâu Đường găng, Nguồn lực, Chi phí Prorated, Baseline & Giám sát",
-      "badge": "Chuyên Đề Project",
+      "badge": "Đề Nâng Cao",
       "color": "amber",
       "questionIds": [
         "nc2_19",
@@ -974,9 +985,9 @@
       "id": "nc_de_9",
       "category": "thnc",
       "number": 9,
-      "title": "Đề NC 09 - Chuyên Đề MS PowerPoint Nâng Cao",
+      "title": "Đề Nâng Cao 09 - Chuyên Đề MS PowerPoint Nâng Cao",
       "subtitle": "40 câu cố định chuyên sâu Slide Master, Custom Show, Rehearse Timings, Record & Hiệu ứng",
-      "badge": "Chuyên Đề PPT NC",
+      "badge": "Đề Nâng Cao",
       "color": "rose",
       "questionIds": [
         "nc4_26",
@@ -1025,9 +1036,9 @@
       "id": "nc_de_10",
       "category": "thnc",
       "number": 10,
-      "title": "Đề NC 10 - Chuyên Đề MS Word Nâng Cao",
+      "title": "Đề Nâng Cao 10 - Chuyên Đề MS Word Nâng Cao",
       "subtitle": "40 câu cố định chuyên sâu Track Changes, Mail Merge, References, Section Break & Quick Parts",
-      "badge": "Chuyên Đề Word NC",
+      "badge": "Đề Nâng Cao",
       "color": "blue",
       "questionIds": [
         "nc2_39",
@@ -1076,9 +1087,9 @@
       "id": "nc_de_11",
       "category": "thnc",
       "number": 11,
-      "title": "Đề NC 11 - Thi Thử Tổng Hợp CNTT Nâng Cao (Đề 1)",
+      "title": "Đề Nâng Cao 11 - Thi Thử Tổng Hợp (Đề 1)",
       "subtitle": "40 câu cố định cân đối 4 phần thi (10 Excel NC + 10 MS Project + 10 PPT NC + 10 Word NC)",
-      "badge": "Thi Thử NC 01",
+      "badge": "Đề Nâng Cao",
       "color": "cyan",
       "questionIds": [
         "nc2_07",
@@ -1127,9 +1138,9 @@
       "id": "nc_de_12",
       "category": "thnc",
       "number": 12,
-      "title": "Đề NC 12 - Thi Thử Tổng Hợp CNTT Nâng Cao (Đề 2)",
+      "title": "Đề Nâng Cao 12 - Thi Thử Tổng Hợp (Đề 2)",
       "subtitle": "40 câu cố định cân đối 4 phần thi (10 Excel NC + 10 MS Project + 10 PPT NC + 10 Word NC)",
-      "badge": "Thi Thử NC 02",
+      "badge": "Đề Nâng Cao",
       "color": "violet",
       "questionIds": [
         "nc3_02",
@@ -1172,6 +1183,230 @@
         "on_w12",
         "on_w08",
         "nc4_32"
+      ]
+    },
+    {
+      "id": "ltnc_de_1",
+      "category": "ltnc",
+      "number": 1,
+      "badge": "Đề Lý Thuyết Nâng Cao",
+      "color": "cyan",
+      "title": "Đề Lý Thuyết Nâng Cao 01 - Mã đề DethiNC070626C1607 (ketquade1)",
+      "subtitle": "Nguyên bản 40 câu: Excel 2010 (10) • PowerPoint 2010 (10) • MS Project 2010 (10) • Word 2010 (10)",
+      "questionIds": [
+        "lt_e01",
+        "lt_e02",
+        "lt_e03",
+        "lt_e04",
+        "lt_e05",
+        "lt_e06",
+        "lt_e07",
+        "lt_e08",
+        "lt_e09",
+        "lt_e10",
+        "lt_p01",
+        "lt_p02",
+        "lt_p03",
+        "lt_p04",
+        "lt_p05",
+        "lt_p06",
+        "lt_p07",
+        "lt_p08",
+        "lt_p09",
+        "lt_p10",
+        "lt_j01",
+        "lt_j02",
+        "lt_j03",
+        "lt_j04",
+        "lt_j05",
+        "lt_j06",
+        "lt_j07",
+        "lt_j08",
+        "lt_j09",
+        "lt_j10",
+        "lt_w01",
+        "lt_w02",
+        "lt_w03",
+        "lt_w04",
+        "lt_w05",
+        "lt_w06",
+        "lt_w07",
+        "lt_w08",
+        "lt_w09",
+        "lt_w10"
+      ]
+    },
+    {
+      "id": "ltnc_de_2",
+      "category": "ltnc",
+      "number": 2,
+      "badge": "Đề Lý Thuyết Nâng Cao",
+      "color": "emerald",
+      "title": "Đề Lý Thuyết Nâng Cao 02 - Mã đề DethiNC070626C2608 (ketquade2)",
+      "subtitle": "Nguyên bản 40 câu: PowerPoint 2010 (10) • MS Project 2010 (10) • Word 2010 (10) • Excel 2010 Template/Hiển thị (10)",
+      "questionIds": [
+        "lt_p01",
+        "lt_p02",
+        "lt_p03",
+        "lt_p04",
+        "lt_p05",
+        "lt_p06",
+        "lt_p07",
+        "lt_p08",
+        "lt_p09",
+        "lt_p10",
+        "lt_j01",
+        "lt_j02",
+        "lt_j03",
+        "lt_j04",
+        "lt_j05",
+        "lt_j06",
+        "lt_j07",
+        "lt_j08",
+        "lt_j09",
+        "lt_j10",
+        "lt_w01",
+        "lt_w02",
+        "lt_w03",
+        "lt_w04",
+        "lt_w05",
+        "lt_w06",
+        "lt_w07",
+        "lt_w08",
+        "lt_w09",
+        "lt_w10",
+        "lt_e11",
+        "lt_e12",
+        "lt_e13",
+        "lt_e14",
+        "lt_e15",
+        "lt_e16",
+        "lt_e17",
+        "lt_e18",
+        "lt_e19",
+        "lt_e20"
+      ]
+    },
+    {
+      "id": "ltnc_de_3",
+      "category": "ltnc",
+      "number": 3,
+      "badge": "Đề Lý Thuyết Nâng Cao",
+      "color": "indigo",
+      "title": "Đề Lý Thuyết Nâng Cao 03 - Mã đề DethiNC070626C2608 (ketquade3)",
+      "subtitle": "Nguyên bản 40 câu: Word 2010 Cài đặt/Unicode (10) • Excel 2010 (10) • PowerPoint 2010 (10) • MS Project 2010 (10)",
+      "questionIds": [
+        "lt_w11",
+        "lt_w12",
+        "lt_w13",
+        "lt_w14",
+        "lt_w15",
+        "lt_w16",
+        "lt_w17",
+        "lt_w18",
+        "lt_w19",
+        "lt_w20",
+        "lt_e01",
+        "lt_e02",
+        "lt_e03",
+        "lt_e04",
+        "lt_e05",
+        "lt_e06",
+        "lt_e07",
+        "lt_e08",
+        "lt_e09",
+        "lt_e10",
+        "lt_p01",
+        "lt_p02",
+        "lt_p03",
+        "lt_p04",
+        "lt_p05",
+        "lt_p06",
+        "lt_p07",
+        "lt_p08",
+        "lt_p09",
+        "lt_p10",
+        "lt_j01",
+        "lt_j02",
+        "lt_j03",
+        "lt_j04",
+        "lt_j05",
+        "lt_j06",
+        "lt_j07",
+        "lt_j08",
+        "lt_j09",
+        "lt_j10"
+      ]
+    },
+    {
+      "id": "ltnc_de_4",
+      "category": "ltnc",
+      "number": 4,
+      "badge": "Đề Lý Thuyết Nâng Cao",
+      "color": "violet",
+      "title": "Đề Lý Thuyết Nâng Cao 04 - Tổng Hợp Đầy Đủ Không Trùng (60 câu)",
+      "subtitle": "Toàn bộ 60 câu hỏi duy nhất từ cả 3 đề: Excel 2010 (20) • Word 2010 (20) • PowerPoint 2010 (10) • MS Project 2010 (10)",
+      "questionIds": [
+        "lt_e01",
+        "lt_e02",
+        "lt_e03",
+        "lt_e04",
+        "lt_e05",
+        "lt_e06",
+        "lt_e07",
+        "lt_e08",
+        "lt_e09",
+        "lt_e10",
+        "lt_e11",
+        "lt_e12",
+        "lt_e13",
+        "lt_e14",
+        "lt_e15",
+        "lt_e16",
+        "lt_e17",
+        "lt_e18",
+        "lt_e19",
+        "lt_e20",
+        "lt_p01",
+        "lt_p02",
+        "lt_p03",
+        "lt_p04",
+        "lt_p05",
+        "lt_p06",
+        "lt_p07",
+        "lt_p08",
+        "lt_p09",
+        "lt_p10",
+        "lt_j01",
+        "lt_j02",
+        "lt_j03",
+        "lt_j04",
+        "lt_j05",
+        "lt_j06",
+        "lt_j07",
+        "lt_j08",
+        "lt_j09",
+        "lt_j10",
+        "lt_w01",
+        "lt_w02",
+        "lt_w03",
+        "lt_w04",
+        "lt_w05",
+        "lt_w06",
+        "lt_w07",
+        "lt_w08",
+        "lt_w09",
+        "lt_w10",
+        "lt_w11",
+        "lt_w12",
+        "lt_w13",
+        "lt_w14",
+        "lt_w15",
+        "lt_w16",
+        "lt_w17",
+        "lt_w18",
+        "lt_w19",
+        "lt_w20"
       ]
     }
   ],
@@ -6768,6 +7003,1026 @@
       },
       "answer": "B",
       "explanation": "Trong thẻ Resource -> nhóm Level: 'Level Resource' cho phép chọn đích danh một nguồn lực cụ thể (nguồn lực X) để tự động dời/cân đối lịch giải quyết quá tải riêng cho nguồn lực đó. (Level All là cân đối toàn bộ mọi nguồn lực trong dự án, Level Selection chỉ cân đối các công việc đang chọn)."
+    },
+    "lt_e01": {
+      "id": "lt_e01",
+      "category": "ltnc",
+      "num": 1,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để thiết lập lại thanh công cụ ta thực hiện?",
+      "options": {
+        "A": "File/Options/Advanced",
+        "B": "File/Options/Quick Access 2010 Toolbar",
+        "C": "File/Options/General",
+        "D": "File/Options/Customize Ribbon"
+      },
+      "answer": "D",
+      "explanation": "Trong Excel 2010, mục File → Options → Customize Ribbon dùng để tùy chỉnh, thêm/bớt và thiết lập lại thanh công cụ Ribbon. (Lưu ý: mục Quick Access Toolbar chỉ chỉnh thanh truy cập nhanh, và tên chuẩn trong Excel là 'Quick Access Toolbar' chứ không phải 'Quick Access 2010 Toolbar').",
+      "image": null
+    },
+    "lt_e02": {
+      "id": "lt_e02",
+      "category": "ltnc",
+      "num": 2,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010 để bật/tắt chức năng gợi nhớ công thức (formula autocomplete) ta thực hiện:",
+      "options": {
+        "A": "File/Options/Advanced",
+        "B": "File/Options/Formulas",
+        "C": "File/Options/Proofing",
+        "D": "File/Options/General"
+      },
+      "answer": "B",
+      "explanation": "Chức năng Formula AutoComplete (gợi ý tên hàm khi gõ dấu =) nằm tại File → Options → Formulas → Working with formulas → đánh dấu/bỏ dấu Formula AutoComplete.",
+      "image": null
+    },
+    "lt_e03": {
+      "id": "lt_e03",
+      "category": "ltnc",
+      "num": 3,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010 để bật/tắt chức năng tự động điền dữ liệu (autocomplete) ta thực hiện:",
+      "options": {
+        "A": "File/Options/Proofing",
+        "B": "File/Options/Advanced",
+        "C": "File/Options/Formulas",
+        "D": "File/Options/General"
+      },
+      "answer": "B",
+      "explanation": "Chức năng tự động điền giá trị ô (Enable AutoComplete for cell values) nằm ở File → Options → Advanced → nhóm Editing options.",
+      "image": null
+    },
+    "lt_e04": {
+      "id": "lt_e04",
+      "category": "ltnc",
+      "num": 4,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để xem thông tin thuộc tính của bảng tính hiện hành ta thực hiện:",
+      "options": {
+        "A": "File/Info/Properties/Show Document Panel",
+        "B": "File/Info/Properties/Show Fewer Properties",
+        "C": "File/Info/Properties/Advanced Properties",
+        "D": "File/Info/Properties/Show All Properties"
+      },
+      "answer": "C",
+      "explanation": "Tại File → Info → Properties, chọn Advanced Properties (hoặc Show Document Panel để chỉnh nhanh) để mở hộp thoại xem đầy đủ các thông tin thuộc tính (Summary, Statistics, Contents, Custom...) của bảng tính.",
+      "image": null
+    },
+    "lt_e05": {
+      "id": "lt_e05",
+      "category": "ltnc",
+      "num": 5,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, thao tác để thay đổi thông tin thuộc tính tác giả của bảng tính hiện hành ta thực hiện:",
+      "options": {
+        "A": "File/Info/Properties/Subject",
+        "B": "File/Info/Properties/Authors",
+        "C": "File/Info/Properties/Last Modified",
+        "D": "File/Info/Properties/Last Modified By"
+      },
+      "answer": "B",
+      "explanation": "Thuộc tính 'Authors' (Tác giả) nằm tại File → Info → Properties → Authors, cho phép thêm, xóa hoặc thay đổi tên tác giả của bảng tính.",
+      "image": null
+    },
+    "lt_e06": {
+      "id": "lt_e06",
+      "category": "ltnc",
+      "num": 6,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, tìm kiếm, thay thế dữ liệu ta sử dụng tổ hợp phím tắt nào sau đây?",
+      "options": {
+        "A": "Ctrl + H",
+        "B": "Ctrl + F",
+        "C": "Ctrl + S",
+        "D": "Ctrl + C"
+      },
+      "answer": "A",
+      "explanation": "Ctrl + H mở trực tiếp hộp thoại Find and Replace ở thẻ Replace (tìm kiếm và thay thế). Ctrl + F chỉ mở thẻ Find (tìm kiếm), Ctrl + S lưu tệp, Ctrl + C sao chép.",
+      "image": null
+    },
+    "lt_e07": {
+      "id": "lt_e07",
+      "category": "ltnc",
+      "num": 7,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, tổ hợp phím Shift + F2 có chức năng gì?",
+      "options": {
+        "A": "Chèn thời gian hiện tại",
+        "B": "Hiển thị menu chèn ô/hàng/cột",
+        "C": "Chèn một liên kết",
+        "D": "Chèn/Chỉnh sửa một ô comment"
+      },
+      "answer": "D",
+      "explanation": "Trong Excel, tổ hợp phím Shift + F2 dùng để chèn mới hoặc chỉnh sửa ghi chú (Comment) của ô hiện hành. (Chèn giờ hiện tại là Ctrl + Shift + ;, chèn liên kết là Ctrl + K).",
+      "image": null
+    },
+    "lt_e08": {
+      "id": "lt_e08",
+      "category": "ltnc",
+      "num": 8,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, thao tác mở rộng vùng chọn về ô đầu tiên của bảng tính ta sử dụng tổ hợp phím nào sau đây?",
+      "options": {
+        "A": "Ctrl + Shift + End",
+        "B": "Ctrl + Home",
+        "C": "Ctrl + Shift + Home",
+        "D": "Shift + End"
+      },
+      "answer": "C",
+      "explanation": "Ctrl + Shift + Home mở rộng vùng chọn từ ô hiện tại về đến ô đầu tiên của bảng tính (A1). Ctrl + Home chỉ di chuyển về A1 mà không bôi đen; Ctrl + Shift + End mở rộng vùng chọn đến ô cuối cùng có dữ liệu.",
+      "image": null
+    },
+    "lt_e09": {
+      "id": "lt_e09",
+      "category": "ltnc",
+      "num": 9,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để chèn thêm trường vào đầu trang tính, ta thao tác:",
+      "options": {
+        "A": "Insert\\Text\\Header",
+        "B": "Insert\\Text\\Footer",
+        "C": "Insert\\Text\\Text Box",
+        "D": "Insert\\Text\\Word 2010 Art"
+      },
+      "answer": "A",
+      "explanation": "Để chèn tiêu đề đầu trang (Header) trong Excel 2010, vào thẻ Insert → nhóm Text → Header & Footer → chọn vùng Header (đầu trang tính). Footer là chân trang.",
+      "image": null
+    },
+    "lt_e10": {
+      "id": "lt_e10",
+      "category": "ltnc",
+      "num": 10,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để chèn thêm số trang vào đầu trang tính, ta thao tác:",
+      "options": {
+        "A": "Insert\\Text\\Go To Header\\Page Number",
+        "B": "Insert\\Text\\Go To Header\\Number of Pages",
+        "C": "Insert\\Text\\Go To Footer\\Page Number",
+        "D": "Insert\\Text\\Go To Footer\\Number of Pages"
+      },
+      "answer": "A",
+      "explanation": "Chọn Insert → Text → Header & Footer → vào vùng đầu trang (Go To Header) → chọn Page Number để chèn số trang hiện tại. (Number of Pages là tổng số trang, Footer là chân trang).",
+      "image": null
+    },
+    "lt_e11": {
+      "id": "lt_e11",
+      "category": "ltnc",
+      "num": 31,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, chọn phát biểu đúng:",
+      "options": {
+        "A": "Footer sử dụng đánh số trang phải bắt đầu từ số 1",
+        "B": "Header cho phép đánh số trang bắt đầu từ số bất kỳ",
+        "C": "Header chỉ áp dụng cho trang tính được chọn",
+        "D": "Header không cho hiện thị số trang"
+      },
+      "answer": "C",
+      "explanation": "Trong Excel, Header/Footer được thiết lập riêng cho từng trang tính (worksheet) đang chọn (hoặc các sheet được nhóm), không tự áp dụng toàn bộ workbook. Ta cũng có thể đặt số trang bắt đầu bất kỳ qua Page Setup → First page number.",
+      "image": null
+    },
+    "lt_e12": {
+      "id": "lt_e12",
+      "category": "ltnc",
+      "num": 32,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để hiển thị nút tùy chỉnh dán (Paste) sau khi dán dữ liệu:",
+      "options": {
+        "A": "File\\Options\\Advanced\\Show Insert Option Button",
+        "B": "File\\Options\\Advanced\\Show girdlines",
+        "C": "File\\Options\\Advanced\\Show Formula bar",
+        "D": "File\\Options\\Advanced\\Show Paste Option button when content is Pasted"
+      },
+      "answer": "D",
+      "explanation": "Để bật/tắt nút tùy chọn dán (Paste Options) xuất hiện ngay sau khi dán, vào File → Options → Advanced → nhóm Cut, copy, and paste → đánh dấu 'Show Paste Options button when content is pasted'.",
+      "image": null
+    },
+    "lt_e13": {
+      "id": "lt_e13",
+      "category": "ltnc",
+      "num": 33,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để hiển thị thanh công thức trên bảng tính ta thao tác:",
+      "options": {
+        "A": "File\\Options\\Advanced\\Show Formula bar",
+        "B": "File\\Options\\Advanced\\Show Insert Option Button",
+        "C": "File\\Options\\Advanced\\Show Paste Option button when content is pasted",
+        "D": "File\\Options\\Advanced\\Show girdlines"
+      },
+      "answer": "A",
+      "explanation": "Thanh công thức (Formula bar) có thể bật/tắt tại File → Options → Advanced → nhóm Display → Show formula bar (hoặc nhanh hơn ở thẻ View → Formula Bar).",
+      "image": null
+    },
+    "lt_e14": {
+      "id": "lt_e14",
+      "category": "ltnc",
+      "num": 34,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010 để hiển thị đường kẻ lưới của bảng tính, ta thao tác:",
+      "options": {
+        "A": "File\\Options\\Advanced\\Show girdlines",
+        "B": "File\\Options\\Advanced\\Show Formula bar",
+        "C": "File\\Options\\Advanced\\Show Insert Option Button",
+        "D": "File\\Options\\Advanced\\Show Paste Option button when content is pasted"
+      },
+      "answer": "A",
+      "explanation": "Để bật/tắt đường kẻ lưới (gridlines) của trang tính, vào File → Options → Advanced → Display options for this worksheet → Show gridlines (hoặc vào thẻ View → Gridlines).",
+      "image": null
+    },
+    "lt_e15": {
+      "id": "lt_e15",
+      "category": "ltnc",
+      "num": 35,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, mẫu (Template) có chức năng gì?",
+      "options": {
+        "A": "File Template có định dạng *.xlxs",
+        "B": "Cần phải chỉnh sửa lại giao diện nhiều",
+        "C": "Làm người sử dụng khó thao tác hơn",
+        "D": "Nhập liệu ngay mà không cần thao tác thêm với hàng, cột"
+      },
+      "answer": "D",
+      "explanation": "Mẫu (Template) trong Excel có định dạng *.xltx (không phải *.xlxs), đã được thiết kế sẵn bố cục, định dạng, công thức để người dùng mở lên và nhập liệu ngay mà không cần căn chỉnh lại hàng/cột.",
+      "image": null
+    },
+    "lt_e16": {
+      "id": "lt_e16",
+      "category": "ltnc",
+      "num": 36,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để sử dụng các mẫu (template) có sẵn của Microsoft?",
+      "options": {
+        "A": "File\\Options",
+        "B": "File\\Print",
+        "C": "File\\Save",
+        "D": "File\\New"
+      },
+      "answer": "D",
+      "explanation": "Để duyệt và tạo bảng tính mới từ các mẫu (Template) có sẵn của Microsoft, ta vào File → New → chọn Available Templates / Sample templates / Office.com Templates.",
+      "image": null
+    },
+    "lt_e17": {
+      "id": "lt_e17",
+      "category": "ltnc",
+      "num": 37,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, phát biểu nào sau đây sai khi nói về mẫu (Template):",
+      "options": {
+        "A": "Hỗ trợ thao tác tính toán nhanh hơn",
+        "B": "Có thể chỉnh sửa theo ý muốn",
+        "C": "Không thể thay đổi mẫu có sẵn",
+        "D": "Có định dạng *.xltx"
+      },
+      "answer": "C",
+      "explanation": "Phát biểu 'Không thể thay đổi mẫu có sẵn' là SAI vì người dùng hoàn toàn có thể mở tệp mẫu (.xltx), chỉnh sửa lại theo nhu cầu và lưu thành mẫu mới để tái sử dụng.",
+      "image": null
+    },
+    "lt_e18": {
+      "id": "lt_e18",
+      "category": "ltnc",
+      "num": 38,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, chọn phát biểu đúng:",
+      "options": {
+        "A": "Mẫu có thể thay đổi theo yêu cầu",
+        "B": "Mẫu (template) sử dụng chỉ nhập dữ liệu, không thay đổi mẫu theo yêu cầu được",
+        "C": "Mẫu thay đổi sau khi nhập dữ liệu mới",
+        "D": "Mẫu là mặc định của Excel 2010. Người dùng không tạo được mẫu theo yêu cầu"
+      },
+      "answer": "A",
+      "explanation": "Trong Excel 2010, người dùng có thể tự tạo mẫu mới và chỉnh sửa mẫu (template) theo đúng yêu cầu công việc, sau đó lưu dưới dạng *.xltx.",
+      "image": null
+    },
+    "lt_e19": {
+      "id": "lt_e19",
+      "category": "ltnc",
+      "num": 39,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để tạo một mẫu theo yêu cầu, phương án thuận tiện nhất:",
+      "options": {
+        "A": "Nhập dữ liệu thành tệp tin *.xlsx, sau đó cần sử dụng thì xóa các trường dữ liệu cũ để nhập dữ liệu mới",
+        "B": "Tìm một mẫu gần giống với yêu cầu nhất và chỉnh sửa thành mẫu theo yêu cầu",
+        "C": "Tạo mới từ đầu thành tệp tin mẫu",
+        "D": "Tham chiếu từ tệp tin *.doc"
+      },
+      "answer": "B",
+      "explanation": "Cách nhanh và thuận tiện nhất khi tạo mẫu theo yêu cầu là tìm một mẫu (template) có sẵn gần giống nhất rồi chỉnh sửa lại cho phù hợp và lưu thành *.xltx.",
+      "image": null
+    },
+    "lt_e20": {
+      "id": "lt_e20",
+      "category": "ltnc",
+      "num": 40,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, sau khi thao tác trên bảng tính và muốn lưu lại như một mẫu để sử dụng sau này, ta thao tác lưu dưới dạng:",
+      "options": {
+        "A": "*.pdf",
+        "B": "*.csv",
+        "C": "*.xlsx",
+        "D": "*.xltx"
+      },
+      "answer": "D",
+      "explanation": "Định dạng chuẩn của tệp mẫu bảng tính (Excel Template) từ Excel 2007/2010 trở đi là *.xltx. (*.xlsx là bảng tính thường, *.csv là dữ liệu phân cách bằng dấu phẩy, *.pdf là tài liệu cố định).",
+      "image": null
+    },
+    "lt_p01": {
+      "id": "lt_p01",
+      "category": "ltnc",
+      "num": 11,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "PowerPoint 2010 có thể làm những gì?",
+      "options": {
+        "A": "Tạo các handout cho khách dự hội thảo",
+        "B": "Tất cả các phương án trên",
+        "C": "Tạo các bài trình diễn trên màn hình",
+        "D": "In các overhead màu hoặc trắng đen"
+      },
+      "answer": "B",
+      "explanation": "PowerPoint 2010 là phần mềm trình chiếu đa năng: cho phép tạo bài trình diễn trên màn hình (Slide Show), tạo tài liệu phát tay (Handouts) cho người dự hội thảo và in bản trình chiếu (overhead) màu hoặc đen trắng.",
+      "image": null
+    },
+    "lt_p02": {
+      "id": "lt_p02",
+      "category": "ltnc",
+      "num": 12,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Để khởi động PowerPoint 2010, ta thực hiện:",
+      "options": {
+        "A": "Start\\Search\\PowerPoint 2010",
+        "B": "Câu A và C đều đúng",
+        "C": "Start\\Programs\\Microsoft Office\\Microsoft PowerPoint 2010",
+        "D": "Kích đúp chuột vào biểu tượng Microsoft PowerPoint 2010 trên Desktop"
+      },
+      "answer": "B",
+      "explanation": "Trong bộ đề chuẩn này, đáp án được chọn là 'Câu A và C đều đúng' (khởi động qua Start\\Search hoặc Start\\Programs\\Microsoft Office\\Microsoft PowerPoint 2010). Thực tế trên Windows, kích đúp biểu tượng trên Desktop cũng mở được phần mềm.",
+      "image": null
+    },
+    "lt_p03": {
+      "id": "lt_p03",
+      "category": "ltnc",
+      "num": 13,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, có thể tạo một bản trình diễn mới từ:",
+      "options": {
+        "A": "Tất cả các phương án trên",
+        "B": "Sử dụng một trình diễn trống (Use Blank)",
+        "C": "Sử dụng một trình diễn dựa trên một trình diễn có sẵn",
+        "D": "Sử dụng một trình diễn có sẵn (Design Template)"
+      },
+      "answer": "A",
+      "explanation": "Trong PowerPoint 2010 (File → New), ta có thể tạo bản trình diễn mới từ: Blank Presentation (trống), từ mẫu thiết kế có sẵn (Themes/Templates), hoặc từ một bản trình diễn đã có (New from existing).",
+      "image": null
+    },
+    "lt_p04": {
+      "id": "lt_p04",
+      "category": "ltnc",
+      "num": 14,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Mỗi trang trình diễn trong PowerPoint 2010, được gọi là:",
+      "options": {
+        "A": "Một Slide",
+        "B": "Một Document",
+        "C": "Một Folder",
+        "D": "Một File"
+      },
+      "answer": "A",
+      "explanation": "Mỗi trang trình chiếu trong Microsoft PowerPoint được gọi là một Slide (trang trình diễn). (Document dùng cho Word, Workbook/Worksheet dùng cho Excel).",
+      "image": null
+    },
+    "lt_p05": {
+      "id": "lt_p05",
+      "category": "ltnc",
+      "num": 15,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "PowerPoint 2010 có chế độ hiển thị nào?",
+      "options": {
+        "A": "Normal",
+        "B": "Slide Sorter",
+        "C": "Notes Page",
+        "D": "Tất cả A, B, C đều đúng"
+      },
+      "answer": "D",
+      "explanation": "Trong thẻ View → nhóm Presentation Views của PowerPoint 2010 có đầy đủ các chế độ: Normal (mặc định), Slide Sorter (sắp xếp slide dạng thu nhỏ), Notes Page (xem kèm ghi chú), Reading View và Slide Show.",
+      "image": null
+    },
+    "lt_p06": {
+      "id": "lt_p06",
+      "category": "ltnc",
+      "num": 16,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Chế độ hiển thị nào sau đây không phải là chế độ hiển thị của Slide trong PowerPoint 2010?",
+      "options": {
+        "A": "Normal",
+        "B": "Reading View",
+        "C": "Master Views",
+        "D": "Slide Sorter"
+      },
+      "answer": "C",
+      "explanation": "Normal, Slide Sorter và Reading View đều là các chế độ hiển thị bài trình diễn (Presentation Views). Master Views (Slide Master, Handout Master, Notes Master) là nhóm thiết kế mẫu gốc chứ không phải chế độ hiển thị Slide thông thường.",
+      "image": null
+    },
+    "lt_p07": {
+      "id": "lt_p07",
+      "category": "ltnc",
+      "num": 17,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Outline View thì:",
+      "options": {
+        "A": "Tất cả phương án trên",
+        "B": "Kéo và thả các slide hoặc các nút đầu dòng để sắp xếp lại các đoạn văn bản (dàn bài)",
+        "C": "Hiển thị bài trình diễn dưới dạng văn bản không có các hình ảnh",
+        "D": "Giúp ích cho việc nhập, hiệu chỉnh và tổ chức văn bản một cách nhanh chóng"
+      },
+      "answer": "A",
+      "explanation": "Outline View hiển thị nội dung dạng đề cương (văn bản thuần, không hiện hình ảnh), giúp nhập/chỉnh sửa văn bản nhanh và kéo-thả các mục đầu dòng hoặc slide để sắp xếp lại bố cục dàn bài dễ dàng.",
+      "image": null
+    },
+    "lt_p08": {
+      "id": "lt_p08",
+      "category": "ltnc",
+      "num": 18,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Slide Sorter thì:",
+      "options": {
+        "A": "Để xem trước khi in",
+        "B": "Bài trình diễn sẽ chiếu ở chế độ toàn màn hình với các hiệu ứng hoạt hình và các phép biến đổi sinh động",
+        "C": "Chế độ này hiển thị tất cả các slide trong bài trình diễn dưới dạng các hình nhỏ",
+        "D": "Để xem trước và diễn tập bài trình diễn trước khi trình chiếu"
+      },
+      "answer": "C",
+      "explanation": "Slide Sorter hiển thị toàn bộ các slide dưới dạng ảnh thu nhỏ (thumbnails) giúp dễ quan sát tổng thể, kéo thả thay đổi thứ tự, sao chép hoặc xóa nhiều slide cùng lúc.",
+      "image": null
+    },
+    "lt_p09": {
+      "id": "lt_p09",
+      "category": "ltnc",
+      "num": 19,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Reading View thì:",
+      "options": {
+        "A": "Bài trình diễn sẽ chiếu ở chế độ toàn màn hình với các hiệu ứng hoạt hình và các phép biến đổi sinh động",
+        "B": "Được sử dụng để trình chiếu bài trình diễn lúc báo cáo trước khách dự hội thảo",
+        "C": "Tất cả A, B, C đều đúng",
+        "D": "Để xem trước và diễn tập bài trình diễn trước khi trình chiếu"
+      },
+      "answer": "D",
+      "explanation": "Reading View cho phép xem trước và diễn tập bài trình diễn ngay trong cửa sổ PowerPoint (có thanh điều hướng và thấy được Taskbar), không chiếm toàn màn hình như Slide Show.",
+      "image": null
+    },
+    "lt_p10": {
+      "id": "lt_p10",
+      "category": "ltnc",
+      "num": 20,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Slide Show thì:",
+      "options": {
+        "A": "Có thể dùng công cụ Pen tích hợp sẵn trên slide và viết lên slide",
+        "B": "Có thể dùng chức năng Highlighter để đánh dấu",
+        "C": "Tất cả A, B, C đều đúng",
+        "D": "Có thể thấy được Taskbar"
+      },
+      "answer": "C",
+      "explanation": "Trong chế độ trình chiếu Slide Show (F5 / Shift+F5), người thuyết trình có thể dùng bút Pen để viết trực tiếp lên slide và Highlighter để tô sáng/đánh dấu nội dung (theo đáp án gốc ngân hàng câu hỏi).",
+      "image": null
+    },
+    "lt_j01": {
+      "id": "lt_j01",
+      "category": "ltnc",
+      "num": 21,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Hãy cho biết trong các khái niệm sau, đâu là khái niệm đúng về dự án?",
+      "options": {
+        "A": "Dự án là một khối lượng công việc cần thực hiện nhằm đạt các kết quả và mục tiêu nhất định trong giới hạn về quy mô, phạm vi, giới hạn về thời gian, chi phí, tài nguyên cho trước.",
+        "B": "Dự án là một nhiệm vụ cần hoàn thành để có một sản phẩm/ dịch vụ duy nhất, trong một thời hạn đã cho với kinh phí không giới hạn.",
+        "C": "Dự án là một khối lượng công việc cần thực hiện lặp đi lặp lại nhằm đạt các kết quả và mục tiêu nhất định trong giới hạn về quy mô, phạm vi, giới hạn về thời gian, chi phí, tài nguyên cho trước.",
+        "D": "Dự án là một sự cố gắng nhất thời được tiến hành để tạo ra nhiều sản phẩm hay dịch vụ trong khoảng thời gian không giới hạn."
+      },
+      "answer": "A",
+      "explanation": "Dự án (Project) là một khối lượng công việc tạm thời, không lặp lại, nhằm tạo ra kết quả/mục tiêu nhất định trong các ràng buộc (giới hạn) về quy mô, phạm vi, thời gian, chi phí và tài nguyên cho trước.",
+      "image": null
+    },
+    "lt_j02": {
+      "id": "lt_j02",
+      "category": "ltnc",
+      "num": 22,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Khái niệm 'Task' trong Microsoft Project 2010:",
+      "options": {
+        "A": "Là khoảng thời gian thực hiện công việc.",
+        "B": "Là đối hiển thị chi phí.",
+        "C": "Là đối tượng để quản lý công việc, điểm mốc trong dự án.",
+        "D": "Là đối tượng để quản lý nguồn lực trong dự án."
+      },
+      "answer": "C",
+      "explanation": "Trong MS Project, 'Task' (công việc/nhiệm vụ) là đối tượng cơ bản dùng để quản lý các công việc, công việc tổng hợp (Summary Task) và các điểm mốc (Milestone) trong dự án.",
+      "image": null
+    },
+    "lt_j03": {
+      "id": "lt_j03",
+      "category": "ltnc",
+      "num": 23,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Thời gian dự trữ toàn phần của một công việc là:",
+      "options": {
+        "A": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày hoàn thành toàn bộ dự án.",
+        "B": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp",
+        "C": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày kết thúc của các công việc kế tiếp",
+        "D": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp"
+      },
+      "answer": "A",
+      "explanation": "Thời gian dự trữ toàn phần (Total Slack / Total Float) là khoảng thời gian một công việc có thể bị chậm trễ mà KHÔNG làm ảnh hưởng đến ngày hoàn thành chung của toàn bộ dự án.",
+      "image": null
+    },
+    "lt_j04": {
+      "id": "lt_j04",
+      "category": "ltnc",
+      "num": 24,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Thời gian dự trữ tự do của một công việc là:",
+      "options": {
+        "A": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp",
+        "B": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày kết thúc của các công việc kế tiếp",
+        "C": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày hoàn thành toàn bộ dự án.",
+        "D": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp"
+      },
+      "answer": "A",
+      "explanation": "Thời gian dự trữ tự do (Free Slack / Free Float) là khoảng thời gian một công việc có thể chậm trễ mà KHÔNG làm ảnh hưởng đến ngày bắt đầu sớm (Early Start) của bất kỳ công việc kế tiếp (successor) nào.",
+      "image": null
+    },
+    "lt_j05": {
+      "id": "lt_j05",
+      "category": "ltnc",
+      "num": 25,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Calendar trong Ms Project 2010 là gì?",
+      "options": {
+        "A": "Là bảng khai báo các nguồn lực cho dự án bao gồm nguồn lực con người, vật tư, chi phí, máy móc thiết bị",
+        "B": "Là bảng thể hiện mức độ sử dụng nguồn lực của từng công việc",
+        "C": "Màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian",
+        "D": "Màn hình hiển thị các công việc dưới dạng lịch làm việc"
+      },
+      "answer": "D",
+      "explanation": "Chế độ xem Calendar trong MS Project hiển thị các công việc (Tasks) trực quan dưới dạng lịch làm việc theo tháng/tuần giống như một tờ lịch thông thường.",
+      "image": null
+    },
+    "lt_j06": {
+      "id": "lt_j06",
+      "category": "ltnc",
+      "num": 26,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Hãy chọn phương án đúng trong các phương án sau?",
+      "options": {
+        "A": "Task Sheet là màn hình nhập liệu dạng bảng, tương tự như Gantt Chart nhưng không có phần biểu đồ trực quan.",
+        "B": "Task Sheet là màn hình nhập liệu master-detail, liệt kê chi tiết nguồn lực gắn với từng công việc.",
+        "C": "Task Sheet là màn hình nhập liệu master-detail, liệt kê chi tiết công việc theo từng nguồn lực.",
+        "D": "Task Sheet là màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian."
+      },
+      "answer": "A",
+      "explanation": "Task Sheet là màn hình hiển thị và nhập liệu công việc dạng bảng tính (tương tự phần bảng bên trái của Gantt Chart nhưng không có phần biểu đồ thanh Gantt trực quan bên phải).",
+      "image": null
+    },
+    "lt_j07": {
+      "id": "lt_j07",
+      "category": "ltnc",
+      "num": 27,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Resource Usage trong Ms Project 2010 là gì?",
+      "options": {
+        "A": "Là công cụ cho phép quan sát trực quan công việc của từng nguồn lực",
+        "B": "Màn hình hiển thị các công việc dưới dạng lịch làm việc",
+        "C": "Màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian",
+        "D": "Là bảng thể hiện mức độ sử dụng nguồn lực của từng công việc"
+      },
+      "answer": "C",
+      "explanation": "Resource Usage là màn hình hiển thị mức độ phân bổ và sử dụng của từng nguồn lực (và các công việc được giao cho nguồn lực đó) theo từng đơn vị thời gian (giờ, ngày, tuần, tháng...).",
+      "image": null
+    },
+    "lt_j08": {
+      "id": "lt_j08",
+      "category": "ltnc",
+      "num": 28,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Resource Sheet trong Ms Project là gì?",
+      "options": {
+        "A": "Màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian",
+        "B": "Là bảng thể hiện mức độ sử dụng nguồn lực của từng công việc",
+        "C": "Là bảng khai báo các nguồn lực cho dự án bao gồm nguồn lực con người, vật tư, chi phí, máy móc thiết bị",
+        "D": "Màn hình hiển thị các công việc dưới dạng lịch làm việc"
+      },
+      "answer": "C",
+      "explanation": "Resource Sheet là bảng tính dùng để khai báo và quản lý danh sách tất cả nguồn lực (Work, Material, Cost) của dự án gồm nhân sự, vật tư, chi phí, máy móc, đơn giá, lịch làm việc...",
+      "image": null
+    },
+    "lt_j09": {
+      "id": "lt_j09",
+      "category": "ltnc",
+      "num": 29,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Earned Value là báo cáo:",
+      "options": {
+        "A": "Báo cáo các nguồn lực có chi phí vượt dự trù",
+        "B": "Báo cáo các công việc có chi phí vượt dự trù",
+        "C": "Báo cáo ngân quỹ dự trù của dự án",
+        "D": "Báo cáo độ lệch chi phí dự án theo phương pháp Earned Value"
+      },
+      "answer": "D",
+      "explanation": "Báo cáo Earned Value (Giá trị thu được) dùng để đánh giá tiến độ và độ lệch chi phí của dự án theo phương pháp quản lý giá trị thu được (EV, PV, AC, SV, CV...).",
+      "image": null
+    },
+    "lt_j10": {
+      "id": "lt_j10",
+      "category": "ltnc",
+      "num": 30,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Hãy cho biết khái niệm đúng về Standard Rate trong các khái niệm sau?",
+      "options": {
+        "A": "Cung cấp các lựa chọn trong việc xác định khi nào và cách thức nào mà các giá trị Standard Rate và Overtime Rate được sử dụng vào việc tính chi phí của công việc.",
+        "B": "Mức giá của một nguồn lực cho những công việc ngoài giờ làm việc.",
+        "C": "Chi phí phải chi trả mỗi lần một nguồn lực dạng Work được sử dụng và không bị chi phối bởi thời gian nguồn lực đó được sử dụng hoặc mỗi lần nguồn lực dạng Material được sử dụng và không bị chi phối bởi số lượng đơn vị mà nguồn lực đó được sử dụng.",
+        "D": "Mức giá của một nguồn lực cho những công việc trong giờ làm việc."
+      },
+      "answer": "D",
+      "explanation": "Standard Rate là đơn giá tiêu chuẩn của một nguồn lực áp dụng cho thời gian làm việc bình thường (trong giờ làm việc). (Ngoài giờ là Overtime Rate; chi phí cố định mỗi lần dùng là Cost/Use; cách tính là Accrue At).",
+      "image": null
+    },
+    "lt_w01": {
+      "id": "lt_w01",
+      "category": "ltnc",
+      "num": 31,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Trong Word 2010, chức năng File\\New\\Templates có tác dụng?",
+      "options": {
+        "A": "Tạo biểu đồ",
+        "B": "Tạo mẫu văn bản",
+        "C": "Tạo hình nền",
+        "D": "Tạo thư"
+      },
+      "answer": "B",
+      "explanation": "Chức năng File → New → Templates cho phép tạo tài liệu mới dựa trên các mẫu văn bản (templates) có sẵn của Microsoft Word.",
+      "image": null
+    },
+    "lt_w02": {
+      "id": "lt_w02",
+      "category": "ltnc",
+      "num": 32,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Lưu văn bản thành văn bản mẫu trong Word 2010, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Save as\\Word 2010 Document",
+        "B": "File\\Options\\Save as\\PDF or XPS",
+        "C": "File\\Options\\Save as\\Word 2010 Template",
+        "D": "File\\Options\\Save as\\Word 2010 97-2003 Document"
+      },
+      "answer": "C",
+      "explanation": "Để lưu văn bản hiện tại thành tệp mẫu (Template) có đuôi .dotx dùng lại nhiều lần, ta chọn Save As và đặt định dạng tệp là Word Template.",
+      "image": null
+    },
+    "lt_w03": {
+      "id": "lt_w03",
+      "category": "ltnc",
+      "num": 33,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Để tìm mẫu văn bản có sẵn trong Word 2010, ta tìm kiếm theo phần mở rộng của tập tin là:",
+      "options": {
+        "A": ".doc",
+        "B": ".dotx",
+        "C": ".docx",
+        "D": ".doct"
+      },
+      "answer": "B",
+      "explanation": "Tệp mẫu văn bản (Word Template) từ Word 2007/2010 trở đi có phần mở rộng là .dotx. (.docx là văn bản thường, .doc là văn bản Word 97-2003).",
+      "image": null
+    },
+    "lt_w04": {
+      "id": "lt_w04",
+      "category": "ltnc",
+      "num": 34,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn chèn biểu tượng đầu dòng tự động cho đoạn văn bản trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Home\\Paragraph\\Bullets",
+        "B": "Home\\Paragraph\\Center",
+        "C": "Home\\Paragraph\\Numbering",
+        "D": "Home\\Paragraph\\Multilevel List"
+      },
+      "answer": "A",
+      "explanation": "Biểu tượng đầu dòng (hoa thị, chấm tròn...) là Bullets, nằm tại thẻ Home → nhóm Paragraph → Bullets. (Đánh số thứ tự là Numbering; danh sách đa cấp là Multilevel List).",
+      "image": null
+    },
+    "lt_w05": {
+      "id": "lt_w05",
+      "category": "ltnc",
+      "num": 35,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn chèn số tự động cho đoạn văn bản trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Home\\Paragraph\\Numbering",
+        "B": "Home\\Paragraph\\Multilevel List",
+        "C": "Home\\Paragraph\\Bullets",
+        "D": "Home\\Paragraph\\Center"
+      },
+      "answer": "A",
+      "explanation": "Để đánh số thứ tự tự động (1, 2, 3... hoặc a, b, c...), ta chọn thẻ Home → nhóm Paragraph → Numbering.",
+      "image": null
+    },
+    "lt_w06": {
+      "id": "lt_w06",
+      "category": "ltnc",
+      "num": 36,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn quay lại lệnh vừa thực hiện trong Word 2010, ta dùng:",
+      "options": {
+        "A": "Ctrl+C",
+        "B": "Ctrl+P",
+        "C": "Ctrl+Y",
+        "D": "Ctrl+Z"
+      },
+      "answer": "D",
+      "explanation": "Ctrl + Z (Undo) dùng để hủy/quay lại thao tác vừa thực hiện. (Ctrl + Y là Redo/Repeat — lặp lại lệnh vừa thực hiện, Ctrl + C sao chép, Ctrl + P in ấn).",
+      "image": null
+    },
+    "lt_w07": {
+      "id": "lt_w07",
+      "category": "ltnc",
+      "num": 37,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn lặp lại lệnh vừa thực hiện trong Word 2010, ta dùng:",
+      "options": {
+        "A": "Ctrl+Y",
+        "B": "Ctrl+Z",
+        "C": "Ctrl+C",
+        "D": "Ctrl+P"
+      },
+      "answer": "A",
+      "explanation": "Ctrl + Y (Redo / Repeat) dùng để lặp lại hoặc khôi phục lại thao tác vừa mới thực hiện/vừa Undo trước đó.",
+      "image": null
+    },
+    "lt_w08": {
+      "id": "lt_w08",
+      "category": "ltnc",
+      "num": 38,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Trong Word 2010, muốn thiết lập kích thước chữ, kiểu chữ, ta chọn:",
+      "options": {
+        "A": "Home\\Styles",
+        "B": "Home\\Paragraph",
+        "C": "Home\\Font",
+        "D": "Home\\Clipboard"
+      },
+      "answer": "C",
+      "explanation": "Các tùy chọn phông chữ, cỡ chữ (Font Size), kiểu chữ (đậm, nghiêng, gạch chân), màu chữ đều nằm trong thẻ Home → nhóm Font.",
+      "image": null
+    },
+    "lt_w09": {
+      "id": "lt_w09",
+      "category": "ltnc",
+      "num": 39,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn thiết lập khoảng cách giữa các đoạn văn, khoảng cách dòng, thiết lập đánh số tự động/biểu tượng đầu dòng trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Home\\Paragraph",
+        "B": "Home\\Clipboard",
+        "C": "Home\\Styles",
+        "D": "Home\\Font"
+      },
+      "answer": "A",
+      "explanation": "Thẻ Home → nhóm Paragraph quản lý toàn bộ định dạng đoạn văn: căn lề, khoảng cách dòng (Line Spacing), khoảng cách đoạn (Before/After), Bullets và Numbering.",
+      "image": null
+    },
+    "lt_w10": {
+      "id": "lt_w10",
+      "category": "ltnc",
+      "num": 40,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn định dạng font chữ trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Page Layout\\Page Setup",
+        "B": "Page Layout\\Paragraph",
+        "C": "Home\\Paragraph",
+        "D": "Home\\Font"
+      },
+      "answer": "D",
+      "explanation": "Để định dạng font chữ trong Word 2010, vào thẻ Home → nhóm Font (hoặc nhấn tổ hợp phím Ctrl + D để mở hộp thoại Font đầy đủ).",
+      "image": null
+    },
+    "lt_w11": {
+      "id": "lt_w11",
+      "category": "ltnc",
+      "num": 1,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Đang gõ văn bản trong Microsoft Word 2010 và dưới chân những ký tự bạn đang gõ xuất hiện các dấu xanh là vì:",
+      "options": {
+        "A": "Dấu xanh là biểu hiện của vấn đề chính tả",
+        "B": "Dấu xanh là do bạn đã dùng sai từ tiếng Anh",
+        "C": "Dấu xanh là do máy tính bị virus",
+        "D": "Dấu xanh là do bạn gõ sai quy tắc ngữ pháp"
+      },
+      "answer": "D",
+      "explanation": "Trong Microsoft Word, đường gạch lượn sóng màu XANH (green wavy underline) báo lỗi quy tắc ngữ pháp (Grammar), còn đường gạch lượn sóng màu ĐỎ báo lỗi chính tả (Spelling).",
+      "image": null
+    },
+    "lt_w12": {
+      "id": "lt_w12",
+      "category": "ltnc",
+      "num": 2,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Muốn cài chức năng tự động lưu văn bản trong Microsoft Word 2010, ta dùng:",
+      "options": {
+        "A": "File\\Options\\Advanced",
+        "B": "File\\Options\\Save",
+        "C": "File\\Options\\Customize",
+        "D": "File\\Options\\Display"
+      },
+      "answer": "B",
+      "explanation": "Chức năng tự động lưu khôi phục (Save AutoRecover information every X minutes) nằm trong File → Options → Save.",
+      "image": null
+    },
+    "lt_w13": {
+      "id": "lt_w13",
+      "category": "ltnc",
+      "num": 3,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Để thiết lập ẩn/hiện thông báo lỗi ngữ pháp, lỗi từ tự động trong Word 2010, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Proofing",
+        "B": "File\\Options\\Advanced",
+        "C": "File\\Options\\Customize",
+        "D": "File\\Options\\Display"
+      },
+      "answer": "A",
+      "explanation": "Tất cả tùy chọn kiểm tra chính tả và ngữ pháp tự động (Check spelling as you type, Mark grammar errors as you type) nằm tại File → Options → Proofing.",
+      "image": null
+    },
+    "lt_w14": {
+      "id": "lt_w14",
+      "category": "ltnc",
+      "num": 4,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Để thiết lập thước kẻ kiểu Centimeters trong Word 2010, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Display",
+        "B": "File\\Options\\Advanced",
+        "C": "File\\Options\\Proofing",
+        "D": "File\\Options\\Customize"
+      },
+      "answer": "B",
+      "explanation": "Để đổi đơn vị đo trên thanh thước kẻ sang Centimeters, vào File → Options → Advanced → kéo xuống nhóm Display → Show measurements in units of: chọn Centimeters.",
+      "image": null
+    },
+    "lt_w15": {
+      "id": "lt_w15",
+      "category": "ltnc",
+      "num": 5,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, những font chữ nào dùng để soạn thảo văn bản tiếng Việt khi chọn bảng mã Unicode:",
+      "options": {
+        "A": "Times New Roman, Arial, Tahoma",
+        "B": "Tahoma, Arial, .VnAvant",
+        "C": "VnTimes, Times New Roman, Arial",
+        "D": "VnTimes, .VnArial, Tahoma"
+      },
+      "answer": "A",
+      "explanation": "Bảng mã Unicode sử dụng các font chuẩn quốc tế như Times New Roman, Arial, Tahoma, Calibri, Verdana... (Các font bắt đầu bằng .Vn như .VnTimes, .VnArial thuộc bảng mã TCVN3/ABC).",
+      "image": null
+    },
+    "lt_w16": {
+      "id": "lt_w16",
+      "category": "ltnc",
+      "num": 6,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, dòng chữ \"Cộng hòa xã hội chủ nghĩa Việt Nam\" được nhập bằng font Times New Roman, bảng mã Unicode:",
+      "options": {
+        "A": "Để hiển thị đúng bằng font .VnTimes, bạn cần sử dụng một phần mềm, ví dụ như Unikey",
+        "B": "Có thể chuyển sang font .VnTimes bằng cách bôi đen dòng chữ trên và lựa chọn .VnTimes trên thanh công cụ, các chữ đó vẫn đọc được bình thường",
+        "C": "Để chuyển font mà vẫn đọc bình thường, bạn chỉ cần nhấn Format chọn Theme",
+        "D": "Có thể nhấn chuột vào nút Home rồi chọn Font để đổi sang font .VnTimes mà các chữ đó vẫn đọc được bình thường"
+      },
+      "answer": "A",
+      "explanation": "Vì Times New Roman dùng bảng mã Unicode còn .VnTimes dùng bảng mã TCVN3 (ABC), nên nếu đổi trực tiếp font sẽ bị lỗi chữ (ký tự lạ). Bắt buộc phải dùng công cụ chuyển mã như Unikey Toolkit (Ctrl + Shift + F6).",
+      "image": null
+    },
+    "lt_w17": {
+      "id": "lt_w17",
+      "category": "ltnc",
+      "num": 7,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Để chọn hiển thị thước kẻ cho Word 2010, ta dùng:",
+      "options": {
+        "A": "Insert",
+        "B": "Home",
+        "C": "View",
+        "D": "Page Layout"
+      },
+      "answer": "C",
+      "explanation": "Để ẩn/hiện thanh thước kẻ (Ruler) trong Word 2010, vào thẻ View → nhóm Show → đánh dấu chọn ô Ruler.",
+      "image": null
+    },
+    "lt_w18": {
+      "id": "lt_w18",
+      "category": "ltnc",
+      "num": 8,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, khi dùng Save As sẽ cho kết quả nào?",
+      "options": {
+        "A": "Để lưu văn bản đã có tên",
+        "B": "Đổi tên văn bản",
+        "C": "Xóa văn bản",
+        "D": "Lưu văn bản với tên khác"
+      },
+      "answer": "D",
+      "explanation": "Lệnh Save As (phím tắt F12) dùng để lưu văn bản hiện tại thành một tệp mới với tên khác, thư mục khác hoặc định dạng khác (không làm mất tệp gốc).",
+      "image": null
+    },
+    "lt_w19": {
+      "id": "lt_w19",
+      "category": "ltnc",
+      "num": 9,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, đơn vị đo trên thanh thước kẻ (Ruler) mặc định là:",
+      "options": {
+        "A": "Inches",
+        "B": "Millimeters",
+        "C": "Points",
+        "D": "Centimeters"
+      },
+      "answer": "A",
+      "explanation": "Khi mới cài đặt Word 2010 theo chuẩn mặc định (US English), đơn vị đo trên thanh thước kẻ (Ruler) là Inches. Người dùng ở Việt Nam thường vào Options → Advanced → Display để đổi sang Centimeters.",
+      "image": null
+    },
+    "lt_w20": {
+      "id": "lt_w20",
+      "category": "ltnc",
+      "num": 10,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, lưu văn bản thành tập tin PDF, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Save as\\Word 2010 97-2003 Document",
+        "B": "File\\Options\\Save as\\Word 2010 Document",
+        "C": "File\\Options\\Save as\\Word 2010 Template",
+        "D": "File\\Options\\Save as\\PDF or XPS"
+      },
+      "answer": "D",
+      "explanation": "Để xuất/lưu văn bản Word 2010 sang tệp PDF, chọn Save As và chọn kiểu tệp (Save as type) là PDF (hoặc Save & Send → Create PDF/XPS).",
+      "image": null
     }
   },
   "questionsList": [
@@ -12363,6 +13618,1026 @@
       },
       "answer": "B",
       "explanation": "Trong thẻ Resource -> nhóm Level: 'Level Resource' cho phép chọn đích danh một nguồn lực cụ thể (nguồn lực X) để tự động dời/cân đối lịch giải quyết quá tải riêng cho nguồn lực đó. (Level All là cân đối toàn bộ mọi nguồn lực trong dự án, Level Selection chỉ cân đối các công việc đang chọn)."
+    },
+    {
+      "id": "lt_e01",
+      "category": "ltnc",
+      "num": 1,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để thiết lập lại thanh công cụ ta thực hiện?",
+      "options": {
+        "A": "File/Options/Advanced",
+        "B": "File/Options/Quick Access 2010 Toolbar",
+        "C": "File/Options/General",
+        "D": "File/Options/Customize Ribbon"
+      },
+      "answer": "D",
+      "explanation": "Trong Excel 2010, mục File → Options → Customize Ribbon dùng để tùy chỉnh, thêm/bớt và thiết lập lại thanh công cụ Ribbon. (Lưu ý: mục Quick Access Toolbar chỉ chỉnh thanh truy cập nhanh, và tên chuẩn trong Excel là 'Quick Access Toolbar' chứ không phải 'Quick Access 2010 Toolbar').",
+      "image": null
+    },
+    {
+      "id": "lt_e02",
+      "category": "ltnc",
+      "num": 2,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010 để bật/tắt chức năng gợi nhớ công thức (formula autocomplete) ta thực hiện:",
+      "options": {
+        "A": "File/Options/Advanced",
+        "B": "File/Options/Formulas",
+        "C": "File/Options/Proofing",
+        "D": "File/Options/General"
+      },
+      "answer": "B",
+      "explanation": "Chức năng Formula AutoComplete (gợi ý tên hàm khi gõ dấu =) nằm tại File → Options → Formulas → Working with formulas → đánh dấu/bỏ dấu Formula AutoComplete.",
+      "image": null
+    },
+    {
+      "id": "lt_e03",
+      "category": "ltnc",
+      "num": 3,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010 để bật/tắt chức năng tự động điền dữ liệu (autocomplete) ta thực hiện:",
+      "options": {
+        "A": "File/Options/Proofing",
+        "B": "File/Options/Advanced",
+        "C": "File/Options/Formulas",
+        "D": "File/Options/General"
+      },
+      "answer": "B",
+      "explanation": "Chức năng tự động điền giá trị ô (Enable AutoComplete for cell values) nằm ở File → Options → Advanced → nhóm Editing options.",
+      "image": null
+    },
+    {
+      "id": "lt_e04",
+      "category": "ltnc",
+      "num": 4,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để xem thông tin thuộc tính của bảng tính hiện hành ta thực hiện:",
+      "options": {
+        "A": "File/Info/Properties/Show Document Panel",
+        "B": "File/Info/Properties/Show Fewer Properties",
+        "C": "File/Info/Properties/Advanced Properties",
+        "D": "File/Info/Properties/Show All Properties"
+      },
+      "answer": "C",
+      "explanation": "Tại File → Info → Properties, chọn Advanced Properties (hoặc Show Document Panel để chỉnh nhanh) để mở hộp thoại xem đầy đủ các thông tin thuộc tính (Summary, Statistics, Contents, Custom...) của bảng tính.",
+      "image": null
+    },
+    {
+      "id": "lt_e05",
+      "category": "ltnc",
+      "num": 5,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, thao tác để thay đổi thông tin thuộc tính tác giả của bảng tính hiện hành ta thực hiện:",
+      "options": {
+        "A": "File/Info/Properties/Subject",
+        "B": "File/Info/Properties/Authors",
+        "C": "File/Info/Properties/Last Modified",
+        "D": "File/Info/Properties/Last Modified By"
+      },
+      "answer": "B",
+      "explanation": "Thuộc tính 'Authors' (Tác giả) nằm tại File → Info → Properties → Authors, cho phép thêm, xóa hoặc thay đổi tên tác giả của bảng tính.",
+      "image": null
+    },
+    {
+      "id": "lt_e06",
+      "category": "ltnc",
+      "num": 6,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, tìm kiếm, thay thế dữ liệu ta sử dụng tổ hợp phím tắt nào sau đây?",
+      "options": {
+        "A": "Ctrl + H",
+        "B": "Ctrl + F",
+        "C": "Ctrl + S",
+        "D": "Ctrl + C"
+      },
+      "answer": "A",
+      "explanation": "Ctrl + H mở trực tiếp hộp thoại Find and Replace ở thẻ Replace (tìm kiếm và thay thế). Ctrl + F chỉ mở thẻ Find (tìm kiếm), Ctrl + S lưu tệp, Ctrl + C sao chép.",
+      "image": null
+    },
+    {
+      "id": "lt_e07",
+      "category": "ltnc",
+      "num": 7,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, tổ hợp phím Shift + F2 có chức năng gì?",
+      "options": {
+        "A": "Chèn thời gian hiện tại",
+        "B": "Hiển thị menu chèn ô/hàng/cột",
+        "C": "Chèn một liên kết",
+        "D": "Chèn/Chỉnh sửa một ô comment"
+      },
+      "answer": "D",
+      "explanation": "Trong Excel, tổ hợp phím Shift + F2 dùng để chèn mới hoặc chỉnh sửa ghi chú (Comment) của ô hiện hành. (Chèn giờ hiện tại là Ctrl + Shift + ;, chèn liên kết là Ctrl + K).",
+      "image": null
+    },
+    {
+      "id": "lt_e08",
+      "category": "ltnc",
+      "num": 8,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, thao tác mở rộng vùng chọn về ô đầu tiên của bảng tính ta sử dụng tổ hợp phím nào sau đây?",
+      "options": {
+        "A": "Ctrl + Shift + End",
+        "B": "Ctrl + Home",
+        "C": "Ctrl + Shift + Home",
+        "D": "Shift + End"
+      },
+      "answer": "C",
+      "explanation": "Ctrl + Shift + Home mở rộng vùng chọn từ ô hiện tại về đến ô đầu tiên của bảng tính (A1). Ctrl + Home chỉ di chuyển về A1 mà không bôi đen; Ctrl + Shift + End mở rộng vùng chọn đến ô cuối cùng có dữ liệu.",
+      "image": null
+    },
+    {
+      "id": "lt_e09",
+      "category": "ltnc",
+      "num": 9,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để chèn thêm trường vào đầu trang tính, ta thao tác:",
+      "options": {
+        "A": "Insert\\Text\\Header",
+        "B": "Insert\\Text\\Footer",
+        "C": "Insert\\Text\\Text Box",
+        "D": "Insert\\Text\\Word 2010 Art"
+      },
+      "answer": "A",
+      "explanation": "Để chèn tiêu đề đầu trang (Header) trong Excel 2010, vào thẻ Insert → nhóm Text → Header & Footer → chọn vùng Header (đầu trang tính). Footer là chân trang.",
+      "image": null
+    },
+    {
+      "id": "lt_e10",
+      "category": "ltnc",
+      "num": 10,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 01 (DethiNC070626C1607)",
+      "question": "Trong Excel 2010, để chèn thêm số trang vào đầu trang tính, ta thao tác:",
+      "options": {
+        "A": "Insert\\Text\\Go To Header\\Page Number",
+        "B": "Insert\\Text\\Go To Header\\Number of Pages",
+        "C": "Insert\\Text\\Go To Footer\\Page Number",
+        "D": "Insert\\Text\\Go To Footer\\Number of Pages"
+      },
+      "answer": "A",
+      "explanation": "Chọn Insert → Text → Header & Footer → vào vùng đầu trang (Go To Header) → chọn Page Number để chèn số trang hiện tại. (Number of Pages là tổng số trang, Footer là chân trang).",
+      "image": null
+    },
+    {
+      "id": "lt_e11",
+      "category": "ltnc",
+      "num": 31,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, chọn phát biểu đúng:",
+      "options": {
+        "A": "Footer sử dụng đánh số trang phải bắt đầu từ số 1",
+        "B": "Header cho phép đánh số trang bắt đầu từ số bất kỳ",
+        "C": "Header chỉ áp dụng cho trang tính được chọn",
+        "D": "Header không cho hiện thị số trang"
+      },
+      "answer": "C",
+      "explanation": "Trong Excel, Header/Footer được thiết lập riêng cho từng trang tính (worksheet) đang chọn (hoặc các sheet được nhóm), không tự áp dụng toàn bộ workbook. Ta cũng có thể đặt số trang bắt đầu bất kỳ qua Page Setup → First page number.",
+      "image": null
+    },
+    {
+      "id": "lt_e12",
+      "category": "ltnc",
+      "num": 32,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để hiển thị nút tùy chỉnh dán (Paste) sau khi dán dữ liệu:",
+      "options": {
+        "A": "File\\Options\\Advanced\\Show Insert Option Button",
+        "B": "File\\Options\\Advanced\\Show girdlines",
+        "C": "File\\Options\\Advanced\\Show Formula bar",
+        "D": "File\\Options\\Advanced\\Show Paste Option button when content is Pasted"
+      },
+      "answer": "D",
+      "explanation": "Để bật/tắt nút tùy chọn dán (Paste Options) xuất hiện ngay sau khi dán, vào File → Options → Advanced → nhóm Cut, copy, and paste → đánh dấu 'Show Paste Options button when content is pasted'.",
+      "image": null
+    },
+    {
+      "id": "lt_e13",
+      "category": "ltnc",
+      "num": 33,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để hiển thị thanh công thức trên bảng tính ta thao tác:",
+      "options": {
+        "A": "File\\Options\\Advanced\\Show Formula bar",
+        "B": "File\\Options\\Advanced\\Show Insert Option Button",
+        "C": "File\\Options\\Advanced\\Show Paste Option button when content is pasted",
+        "D": "File\\Options\\Advanced\\Show girdlines"
+      },
+      "answer": "A",
+      "explanation": "Thanh công thức (Formula bar) có thể bật/tắt tại File → Options → Advanced → nhóm Display → Show formula bar (hoặc nhanh hơn ở thẻ View → Formula Bar).",
+      "image": null
+    },
+    {
+      "id": "lt_e14",
+      "category": "ltnc",
+      "num": 34,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010 để hiển thị đường kẻ lưới của bảng tính, ta thao tác:",
+      "options": {
+        "A": "File\\Options\\Advanced\\Show girdlines",
+        "B": "File\\Options\\Advanced\\Show Formula bar",
+        "C": "File\\Options\\Advanced\\Show Insert Option Button",
+        "D": "File\\Options\\Advanced\\Show Paste Option button when content is pasted"
+      },
+      "answer": "A",
+      "explanation": "Để bật/tắt đường kẻ lưới (gridlines) của trang tính, vào File → Options → Advanced → Display options for this worksheet → Show gridlines (hoặc vào thẻ View → Gridlines).",
+      "image": null
+    },
+    {
+      "id": "lt_e15",
+      "category": "ltnc",
+      "num": 35,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, mẫu (Template) có chức năng gì?",
+      "options": {
+        "A": "File Template có định dạng *.xlxs",
+        "B": "Cần phải chỉnh sửa lại giao diện nhiều",
+        "C": "Làm người sử dụng khó thao tác hơn",
+        "D": "Nhập liệu ngay mà không cần thao tác thêm với hàng, cột"
+      },
+      "answer": "D",
+      "explanation": "Mẫu (Template) trong Excel có định dạng *.xltx (không phải *.xlxs), đã được thiết kế sẵn bố cục, định dạng, công thức để người dùng mở lên và nhập liệu ngay mà không cần căn chỉnh lại hàng/cột.",
+      "image": null
+    },
+    {
+      "id": "lt_e16",
+      "category": "ltnc",
+      "num": 36,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để sử dụng các mẫu (template) có sẵn của Microsoft?",
+      "options": {
+        "A": "File\\Options",
+        "B": "File\\Print",
+        "C": "File\\Save",
+        "D": "File\\New"
+      },
+      "answer": "D",
+      "explanation": "Để duyệt và tạo bảng tính mới từ các mẫu (Template) có sẵn của Microsoft, ta vào File → New → chọn Available Templates / Sample templates / Office.com Templates.",
+      "image": null
+    },
+    {
+      "id": "lt_e17",
+      "category": "ltnc",
+      "num": 37,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, phát biểu nào sau đây sai khi nói về mẫu (Template):",
+      "options": {
+        "A": "Hỗ trợ thao tác tính toán nhanh hơn",
+        "B": "Có thể chỉnh sửa theo ý muốn",
+        "C": "Không thể thay đổi mẫu có sẵn",
+        "D": "Có định dạng *.xltx"
+      },
+      "answer": "C",
+      "explanation": "Phát biểu 'Không thể thay đổi mẫu có sẵn' là SAI vì người dùng hoàn toàn có thể mở tệp mẫu (.xltx), chỉnh sửa lại theo nhu cầu và lưu thành mẫu mới để tái sử dụng.",
+      "image": null
+    },
+    {
+      "id": "lt_e18",
+      "category": "ltnc",
+      "num": 38,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, chọn phát biểu đúng:",
+      "options": {
+        "A": "Mẫu có thể thay đổi theo yêu cầu",
+        "B": "Mẫu (template) sử dụng chỉ nhập dữ liệu, không thay đổi mẫu theo yêu cầu được",
+        "C": "Mẫu thay đổi sau khi nhập dữ liệu mới",
+        "D": "Mẫu là mặc định của Excel 2010. Người dùng không tạo được mẫu theo yêu cầu"
+      },
+      "answer": "A",
+      "explanation": "Trong Excel 2010, người dùng có thể tự tạo mẫu mới và chỉnh sửa mẫu (template) theo đúng yêu cầu công việc, sau đó lưu dưới dạng *.xltx.",
+      "image": null
+    },
+    {
+      "id": "lt_e19",
+      "category": "ltnc",
+      "num": 39,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, để tạo một mẫu theo yêu cầu, phương án thuận tiện nhất:",
+      "options": {
+        "A": "Nhập dữ liệu thành tệp tin *.xlsx, sau đó cần sử dụng thì xóa các trường dữ liệu cũ để nhập dữ liệu mới",
+        "B": "Tìm một mẫu gần giống với yêu cầu nhất và chỉnh sửa thành mẫu theo yêu cầu",
+        "C": "Tạo mới từ đầu thành tệp tin mẫu",
+        "D": "Tham chiếu từ tệp tin *.doc"
+      },
+      "answer": "B",
+      "explanation": "Cách nhanh và thuận tiện nhất khi tạo mẫu theo yêu cầu là tìm một mẫu (template) có sẵn gần giống nhất rồi chỉnh sửa lại cho phù hợp và lưu thành *.xltx.",
+      "image": null
+    },
+    {
+      "id": "lt_e20",
+      "category": "ltnc",
+      "num": 40,
+      "topic": "MS Excel 2010",
+      "source": "Đề LTNC 02 (DethiNC070626C2608)",
+      "question": "Trong Excel 2010, sau khi thao tác trên bảng tính và muốn lưu lại như một mẫu để sử dụng sau này, ta thao tác lưu dưới dạng:",
+      "options": {
+        "A": "*.pdf",
+        "B": "*.csv",
+        "C": "*.xlsx",
+        "D": "*.xltx"
+      },
+      "answer": "D",
+      "explanation": "Định dạng chuẩn của tệp mẫu bảng tính (Excel Template) từ Excel 2007/2010 trở đi là *.xltx. (*.xlsx là bảng tính thường, *.csv là dữ liệu phân cách bằng dấu phẩy, *.pdf là tài liệu cố định).",
+      "image": null
+    },
+    {
+      "id": "lt_p01",
+      "category": "ltnc",
+      "num": 11,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "PowerPoint 2010 có thể làm những gì?",
+      "options": {
+        "A": "Tạo các handout cho khách dự hội thảo",
+        "B": "Tất cả các phương án trên",
+        "C": "Tạo các bài trình diễn trên màn hình",
+        "D": "In các overhead màu hoặc trắng đen"
+      },
+      "answer": "B",
+      "explanation": "PowerPoint 2010 là phần mềm trình chiếu đa năng: cho phép tạo bài trình diễn trên màn hình (Slide Show), tạo tài liệu phát tay (Handouts) cho người dự hội thảo và in bản trình chiếu (overhead) màu hoặc đen trắng.",
+      "image": null
+    },
+    {
+      "id": "lt_p02",
+      "category": "ltnc",
+      "num": 12,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Để khởi động PowerPoint 2010, ta thực hiện:",
+      "options": {
+        "A": "Start\\Search\\PowerPoint 2010",
+        "B": "Câu A và C đều đúng",
+        "C": "Start\\Programs\\Microsoft Office\\Microsoft PowerPoint 2010",
+        "D": "Kích đúp chuột vào biểu tượng Microsoft PowerPoint 2010 trên Desktop"
+      },
+      "answer": "B",
+      "explanation": "Trong bộ đề chuẩn này, đáp án được chọn là 'Câu A và C đều đúng' (khởi động qua Start\\Search hoặc Start\\Programs\\Microsoft Office\\Microsoft PowerPoint 2010). Thực tế trên Windows, kích đúp biểu tượng trên Desktop cũng mở được phần mềm.",
+      "image": null
+    },
+    {
+      "id": "lt_p03",
+      "category": "ltnc",
+      "num": 13,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, có thể tạo một bản trình diễn mới từ:",
+      "options": {
+        "A": "Tất cả các phương án trên",
+        "B": "Sử dụng một trình diễn trống (Use Blank)",
+        "C": "Sử dụng một trình diễn dựa trên một trình diễn có sẵn",
+        "D": "Sử dụng một trình diễn có sẵn (Design Template)"
+      },
+      "answer": "A",
+      "explanation": "Trong PowerPoint 2010 (File → New), ta có thể tạo bản trình diễn mới từ: Blank Presentation (trống), từ mẫu thiết kế có sẵn (Themes/Templates), hoặc từ một bản trình diễn đã có (New from existing).",
+      "image": null
+    },
+    {
+      "id": "lt_p04",
+      "category": "ltnc",
+      "num": 14,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Mỗi trang trình diễn trong PowerPoint 2010, được gọi là:",
+      "options": {
+        "A": "Một Slide",
+        "B": "Một Document",
+        "C": "Một Folder",
+        "D": "Một File"
+      },
+      "answer": "A",
+      "explanation": "Mỗi trang trình chiếu trong Microsoft PowerPoint được gọi là một Slide (trang trình diễn). (Document dùng cho Word, Workbook/Worksheet dùng cho Excel).",
+      "image": null
+    },
+    {
+      "id": "lt_p05",
+      "category": "ltnc",
+      "num": 15,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "PowerPoint 2010 có chế độ hiển thị nào?",
+      "options": {
+        "A": "Normal",
+        "B": "Slide Sorter",
+        "C": "Notes Page",
+        "D": "Tất cả A, B, C đều đúng"
+      },
+      "answer": "D",
+      "explanation": "Trong thẻ View → nhóm Presentation Views của PowerPoint 2010 có đầy đủ các chế độ: Normal (mặc định), Slide Sorter (sắp xếp slide dạng thu nhỏ), Notes Page (xem kèm ghi chú), Reading View và Slide Show.",
+      "image": null
+    },
+    {
+      "id": "lt_p06",
+      "category": "ltnc",
+      "num": 16,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Chế độ hiển thị nào sau đây không phải là chế độ hiển thị của Slide trong PowerPoint 2010?",
+      "options": {
+        "A": "Normal",
+        "B": "Reading View",
+        "C": "Master Views",
+        "D": "Slide Sorter"
+      },
+      "answer": "C",
+      "explanation": "Normal, Slide Sorter và Reading View đều là các chế độ hiển thị bài trình diễn (Presentation Views). Master Views (Slide Master, Handout Master, Notes Master) là nhóm thiết kế mẫu gốc chứ không phải chế độ hiển thị Slide thông thường.",
+      "image": null
+    },
+    {
+      "id": "lt_p07",
+      "category": "ltnc",
+      "num": 17,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Outline View thì:",
+      "options": {
+        "A": "Tất cả phương án trên",
+        "B": "Kéo và thả các slide hoặc các nút đầu dòng để sắp xếp lại các đoạn văn bản (dàn bài)",
+        "C": "Hiển thị bài trình diễn dưới dạng văn bản không có các hình ảnh",
+        "D": "Giúp ích cho việc nhập, hiệu chỉnh và tổ chức văn bản một cách nhanh chóng"
+      },
+      "answer": "A",
+      "explanation": "Outline View hiển thị nội dung dạng đề cương (văn bản thuần, không hiện hình ảnh), giúp nhập/chỉnh sửa văn bản nhanh và kéo-thả các mục đầu dòng hoặc slide để sắp xếp lại bố cục dàn bài dễ dàng.",
+      "image": null
+    },
+    {
+      "id": "lt_p08",
+      "category": "ltnc",
+      "num": 18,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Slide Sorter thì:",
+      "options": {
+        "A": "Để xem trước khi in",
+        "B": "Bài trình diễn sẽ chiếu ở chế độ toàn màn hình với các hiệu ứng hoạt hình và các phép biến đổi sinh động",
+        "C": "Chế độ này hiển thị tất cả các slide trong bài trình diễn dưới dạng các hình nhỏ",
+        "D": "Để xem trước và diễn tập bài trình diễn trước khi trình chiếu"
+      },
+      "answer": "C",
+      "explanation": "Slide Sorter hiển thị toàn bộ các slide dưới dạng ảnh thu nhỏ (thumbnails) giúp dễ quan sát tổng thể, kéo thả thay đổi thứ tự, sao chép hoặc xóa nhiều slide cùng lúc.",
+      "image": null
+    },
+    {
+      "id": "lt_p09",
+      "category": "ltnc",
+      "num": 19,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Reading View thì:",
+      "options": {
+        "A": "Bài trình diễn sẽ chiếu ở chế độ toàn màn hình với các hiệu ứng hoạt hình và các phép biến đổi sinh động",
+        "B": "Được sử dụng để trình chiếu bài trình diễn lúc báo cáo trước khách dự hội thảo",
+        "C": "Tất cả A, B, C đều đúng",
+        "D": "Để xem trước và diễn tập bài trình diễn trước khi trình chiếu"
+      },
+      "answer": "D",
+      "explanation": "Reading View cho phép xem trước và diễn tập bài trình diễn ngay trong cửa sổ PowerPoint (có thanh điều hướng và thấy được Taskbar), không chiếm toàn màn hình như Slide Show.",
+      "image": null
+    },
+    {
+      "id": "lt_p10",
+      "category": "ltnc",
+      "num": 20,
+      "topic": "MS PowerPoint 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Trong PowerPoint 2010, khi dùng chế độ hiển thị Slide Show thì:",
+      "options": {
+        "A": "Có thể dùng công cụ Pen tích hợp sẵn trên slide và viết lên slide",
+        "B": "Có thể dùng chức năng Highlighter để đánh dấu",
+        "C": "Tất cả A, B, C đều đúng",
+        "D": "Có thể thấy được Taskbar"
+      },
+      "answer": "C",
+      "explanation": "Trong chế độ trình chiếu Slide Show (F5 / Shift+F5), người thuyết trình có thể dùng bút Pen để viết trực tiếp lên slide và Highlighter để tô sáng/đánh dấu nội dung (theo đáp án gốc ngân hàng câu hỏi).",
+      "image": null
+    },
+    {
+      "id": "lt_j01",
+      "category": "ltnc",
+      "num": 21,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Hãy cho biết trong các khái niệm sau, đâu là khái niệm đúng về dự án?",
+      "options": {
+        "A": "Dự án là một khối lượng công việc cần thực hiện nhằm đạt các kết quả và mục tiêu nhất định trong giới hạn về quy mô, phạm vi, giới hạn về thời gian, chi phí, tài nguyên cho trước.",
+        "B": "Dự án là một nhiệm vụ cần hoàn thành để có một sản phẩm/ dịch vụ duy nhất, trong một thời hạn đã cho với kinh phí không giới hạn.",
+        "C": "Dự án là một khối lượng công việc cần thực hiện lặp đi lặp lại nhằm đạt các kết quả và mục tiêu nhất định trong giới hạn về quy mô, phạm vi, giới hạn về thời gian, chi phí, tài nguyên cho trước.",
+        "D": "Dự án là một sự cố gắng nhất thời được tiến hành để tạo ra nhiều sản phẩm hay dịch vụ trong khoảng thời gian không giới hạn."
+      },
+      "answer": "A",
+      "explanation": "Dự án (Project) là một khối lượng công việc tạm thời, không lặp lại, nhằm tạo ra kết quả/mục tiêu nhất định trong các ràng buộc (giới hạn) về quy mô, phạm vi, thời gian, chi phí và tài nguyên cho trước.",
+      "image": null
+    },
+    {
+      "id": "lt_j02",
+      "category": "ltnc",
+      "num": 22,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Khái niệm 'Task' trong Microsoft Project 2010:",
+      "options": {
+        "A": "Là khoảng thời gian thực hiện công việc.",
+        "B": "Là đối hiển thị chi phí.",
+        "C": "Là đối tượng để quản lý công việc, điểm mốc trong dự án.",
+        "D": "Là đối tượng để quản lý nguồn lực trong dự án."
+      },
+      "answer": "C",
+      "explanation": "Trong MS Project, 'Task' (công việc/nhiệm vụ) là đối tượng cơ bản dùng để quản lý các công việc, công việc tổng hợp (Summary Task) và các điểm mốc (Milestone) trong dự án.",
+      "image": null
+    },
+    {
+      "id": "lt_j03",
+      "category": "ltnc",
+      "num": 23,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Thời gian dự trữ toàn phần của một công việc là:",
+      "options": {
+        "A": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày hoàn thành toàn bộ dự án.",
+        "B": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp",
+        "C": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày kết thúc của các công việc kế tiếp",
+        "D": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp"
+      },
+      "answer": "A",
+      "explanation": "Thời gian dự trữ toàn phần (Total Slack / Total Float) là khoảng thời gian một công việc có thể bị chậm trễ mà KHÔNG làm ảnh hưởng đến ngày hoàn thành chung của toàn bộ dự án.",
+      "image": null
+    },
+    {
+      "id": "lt_j04",
+      "category": "ltnc",
+      "num": 24,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Thời gian dự trữ tự do của một công việc là:",
+      "options": {
+        "A": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp",
+        "B": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày kết thúc của các công việc kế tiếp",
+        "C": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày hoàn thành toàn bộ dự án.",
+        "D": "Khoảng thời gian một công việc có thể chậm trễ nhưng không ảnh hưởng đến ngày bắt đầu sớm của các công việc kế tiếp"
+      },
+      "answer": "A",
+      "explanation": "Thời gian dự trữ tự do (Free Slack / Free Float) là khoảng thời gian một công việc có thể chậm trễ mà KHÔNG làm ảnh hưởng đến ngày bắt đầu sớm (Early Start) của bất kỳ công việc kế tiếp (successor) nào.",
+      "image": null
+    },
+    {
+      "id": "lt_j05",
+      "category": "ltnc",
+      "num": 25,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Calendar trong Ms Project 2010 là gì?",
+      "options": {
+        "A": "Là bảng khai báo các nguồn lực cho dự án bao gồm nguồn lực con người, vật tư, chi phí, máy móc thiết bị",
+        "B": "Là bảng thể hiện mức độ sử dụng nguồn lực của từng công việc",
+        "C": "Màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian",
+        "D": "Màn hình hiển thị các công việc dưới dạng lịch làm việc"
+      },
+      "answer": "D",
+      "explanation": "Chế độ xem Calendar trong MS Project hiển thị các công việc (Tasks) trực quan dưới dạng lịch làm việc theo tháng/tuần giống như một tờ lịch thông thường.",
+      "image": null
+    },
+    {
+      "id": "lt_j06",
+      "category": "ltnc",
+      "num": 26,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Hãy chọn phương án đúng trong các phương án sau?",
+      "options": {
+        "A": "Task Sheet là màn hình nhập liệu dạng bảng, tương tự như Gantt Chart nhưng không có phần biểu đồ trực quan.",
+        "B": "Task Sheet là màn hình nhập liệu master-detail, liệt kê chi tiết nguồn lực gắn với từng công việc.",
+        "C": "Task Sheet là màn hình nhập liệu master-detail, liệt kê chi tiết công việc theo từng nguồn lực.",
+        "D": "Task Sheet là màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian."
+      },
+      "answer": "A",
+      "explanation": "Task Sheet là màn hình hiển thị và nhập liệu công việc dạng bảng tính (tương tự phần bảng bên trái của Gantt Chart nhưng không có phần biểu đồ thanh Gantt trực quan bên phải).",
+      "image": null
+    },
+    {
+      "id": "lt_j07",
+      "category": "ltnc",
+      "num": 27,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Resource Usage trong Ms Project 2010 là gì?",
+      "options": {
+        "A": "Là công cụ cho phép quan sát trực quan công việc của từng nguồn lực",
+        "B": "Màn hình hiển thị các công việc dưới dạng lịch làm việc",
+        "C": "Màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian",
+        "D": "Là bảng thể hiện mức độ sử dụng nguồn lực của từng công việc"
+      },
+      "answer": "C",
+      "explanation": "Resource Usage là màn hình hiển thị mức độ phân bổ và sử dụng của từng nguồn lực (và các công việc được giao cho nguồn lực đó) theo từng đơn vị thời gian (giờ, ngày, tuần, tháng...).",
+      "image": null
+    },
+    {
+      "id": "lt_j08",
+      "category": "ltnc",
+      "num": 28,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Resource Sheet trong Ms Project là gì?",
+      "options": {
+        "A": "Màn hình hiển thị các mức độ sử dụng các nguồn lực theo thời gian",
+        "B": "Là bảng thể hiện mức độ sử dụng nguồn lực của từng công việc",
+        "C": "Là bảng khai báo các nguồn lực cho dự án bao gồm nguồn lực con người, vật tư, chi phí, máy móc thiết bị",
+        "D": "Màn hình hiển thị các công việc dưới dạng lịch làm việc"
+      },
+      "answer": "C",
+      "explanation": "Resource Sheet là bảng tính dùng để khai báo và quản lý danh sách tất cả nguồn lực (Work, Material, Cost) của dự án gồm nhân sự, vật tư, chi phí, máy móc, đơn giá, lịch làm việc...",
+      "image": null
+    },
+    {
+      "id": "lt_j09",
+      "category": "ltnc",
+      "num": 29,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Earned Value là báo cáo:",
+      "options": {
+        "A": "Báo cáo các nguồn lực có chi phí vượt dự trù",
+        "B": "Báo cáo các công việc có chi phí vượt dự trù",
+        "C": "Báo cáo ngân quỹ dự trù của dự án",
+        "D": "Báo cáo độ lệch chi phí dự án theo phương pháp Earned Value"
+      },
+      "answer": "D",
+      "explanation": "Báo cáo Earned Value (Giá trị thu được) dùng để đánh giá tiến độ và độ lệch chi phí của dự án theo phương pháp quản lý giá trị thu được (EV, PV, AC, SV, CV...).",
+      "image": null
+    },
+    {
+      "id": "lt_j10",
+      "category": "ltnc",
+      "num": 30,
+      "topic": "MS Project 2010",
+      "source": "Đề LTNC 01/02/03",
+      "question": "Hãy cho biết khái niệm đúng về Standard Rate trong các khái niệm sau?",
+      "options": {
+        "A": "Cung cấp các lựa chọn trong việc xác định khi nào và cách thức nào mà các giá trị Standard Rate và Overtime Rate được sử dụng vào việc tính chi phí của công việc.",
+        "B": "Mức giá của một nguồn lực cho những công việc ngoài giờ làm việc.",
+        "C": "Chi phí phải chi trả mỗi lần một nguồn lực dạng Work được sử dụng và không bị chi phối bởi thời gian nguồn lực đó được sử dụng hoặc mỗi lần nguồn lực dạng Material được sử dụng và không bị chi phối bởi số lượng đơn vị mà nguồn lực đó được sử dụng.",
+        "D": "Mức giá của một nguồn lực cho những công việc trong giờ làm việc."
+      },
+      "answer": "D",
+      "explanation": "Standard Rate là đơn giá tiêu chuẩn của một nguồn lực áp dụng cho thời gian làm việc bình thường (trong giờ làm việc). (Ngoài giờ là Overtime Rate; chi phí cố định mỗi lần dùng là Cost/Use; cách tính là Accrue At).",
+      "image": null
+    },
+    {
+      "id": "lt_w01",
+      "category": "ltnc",
+      "num": 31,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Trong Word 2010, chức năng File\\New\\Templates có tác dụng?",
+      "options": {
+        "A": "Tạo biểu đồ",
+        "B": "Tạo mẫu văn bản",
+        "C": "Tạo hình nền",
+        "D": "Tạo thư"
+      },
+      "answer": "B",
+      "explanation": "Chức năng File → New → Templates cho phép tạo tài liệu mới dựa trên các mẫu văn bản (templates) có sẵn của Microsoft Word.",
+      "image": null
+    },
+    {
+      "id": "lt_w02",
+      "category": "ltnc",
+      "num": 32,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Lưu văn bản thành văn bản mẫu trong Word 2010, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Save as\\Word 2010 Document",
+        "B": "File\\Options\\Save as\\PDF or XPS",
+        "C": "File\\Options\\Save as\\Word 2010 Template",
+        "D": "File\\Options\\Save as\\Word 2010 97-2003 Document"
+      },
+      "answer": "C",
+      "explanation": "Để lưu văn bản hiện tại thành tệp mẫu (Template) có đuôi .dotx dùng lại nhiều lần, ta chọn Save As và đặt định dạng tệp là Word Template.",
+      "image": null
+    },
+    {
+      "id": "lt_w03",
+      "category": "ltnc",
+      "num": 33,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Để tìm mẫu văn bản có sẵn trong Word 2010, ta tìm kiếm theo phần mở rộng của tập tin là:",
+      "options": {
+        "A": ".doc",
+        "B": ".dotx",
+        "C": ".docx",
+        "D": ".doct"
+      },
+      "answer": "B",
+      "explanation": "Tệp mẫu văn bản (Word Template) từ Word 2007/2010 trở đi có phần mở rộng là .dotx. (.docx là văn bản thường, .doc là văn bản Word 97-2003).",
+      "image": null
+    },
+    {
+      "id": "lt_w04",
+      "category": "ltnc",
+      "num": 34,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn chèn biểu tượng đầu dòng tự động cho đoạn văn bản trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Home\\Paragraph\\Bullets",
+        "B": "Home\\Paragraph\\Center",
+        "C": "Home\\Paragraph\\Numbering",
+        "D": "Home\\Paragraph\\Multilevel List"
+      },
+      "answer": "A",
+      "explanation": "Biểu tượng đầu dòng (hoa thị, chấm tròn...) là Bullets, nằm tại thẻ Home → nhóm Paragraph → Bullets. (Đánh số thứ tự là Numbering; danh sách đa cấp là Multilevel List).",
+      "image": null
+    },
+    {
+      "id": "lt_w05",
+      "category": "ltnc",
+      "num": 35,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn chèn số tự động cho đoạn văn bản trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Home\\Paragraph\\Numbering",
+        "B": "Home\\Paragraph\\Multilevel List",
+        "C": "Home\\Paragraph\\Bullets",
+        "D": "Home\\Paragraph\\Center"
+      },
+      "answer": "A",
+      "explanation": "Để đánh số thứ tự tự động (1, 2, 3... hoặc a, b, c...), ta chọn thẻ Home → nhóm Paragraph → Numbering.",
+      "image": null
+    },
+    {
+      "id": "lt_w06",
+      "category": "ltnc",
+      "num": 36,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn quay lại lệnh vừa thực hiện trong Word 2010, ta dùng:",
+      "options": {
+        "A": "Ctrl+C",
+        "B": "Ctrl+P",
+        "C": "Ctrl+Y",
+        "D": "Ctrl+Z"
+      },
+      "answer": "D",
+      "explanation": "Ctrl + Z (Undo) dùng để hủy/quay lại thao tác vừa thực hiện. (Ctrl + Y là Redo/Repeat — lặp lại lệnh vừa thực hiện, Ctrl + C sao chép, Ctrl + P in ấn).",
+      "image": null
+    },
+    {
+      "id": "lt_w07",
+      "category": "ltnc",
+      "num": 37,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn lặp lại lệnh vừa thực hiện trong Word 2010, ta dùng:",
+      "options": {
+        "A": "Ctrl+Y",
+        "B": "Ctrl+Z",
+        "C": "Ctrl+C",
+        "D": "Ctrl+P"
+      },
+      "answer": "A",
+      "explanation": "Ctrl + Y (Redo / Repeat) dùng để lặp lại hoặc khôi phục lại thao tác vừa mới thực hiện/vừa Undo trước đó.",
+      "image": null
+    },
+    {
+      "id": "lt_w08",
+      "category": "ltnc",
+      "num": 38,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Trong Word 2010, muốn thiết lập kích thước chữ, kiểu chữ, ta chọn:",
+      "options": {
+        "A": "Home\\Styles",
+        "B": "Home\\Paragraph",
+        "C": "Home\\Font",
+        "D": "Home\\Clipboard"
+      },
+      "answer": "C",
+      "explanation": "Các tùy chọn phông chữ, cỡ chữ (Font Size), kiểu chữ (đậm, nghiêng, gạch chân), màu chữ đều nằm trong thẻ Home → nhóm Font.",
+      "image": null
+    },
+    {
+      "id": "lt_w09",
+      "category": "ltnc",
+      "num": 39,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn thiết lập khoảng cách giữa các đoạn văn, khoảng cách dòng, thiết lập đánh số tự động/biểu tượng đầu dòng trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Home\\Paragraph",
+        "B": "Home\\Clipboard",
+        "C": "Home\\Styles",
+        "D": "Home\\Font"
+      },
+      "answer": "A",
+      "explanation": "Thẻ Home → nhóm Paragraph quản lý toàn bộ định dạng đoạn văn: căn lề, khoảng cách dòng (Line Spacing), khoảng cách đoạn (Before/After), Bullets và Numbering.",
+      "image": null
+    },
+    {
+      "id": "lt_w10",
+      "category": "ltnc",
+      "num": 40,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 01/02",
+      "question": "Muốn định dạng font chữ trong Word 2010, ta chọn:",
+      "options": {
+        "A": "Page Layout\\Page Setup",
+        "B": "Page Layout\\Paragraph",
+        "C": "Home\\Paragraph",
+        "D": "Home\\Font"
+      },
+      "answer": "D",
+      "explanation": "Để định dạng font chữ trong Word 2010, vào thẻ Home → nhóm Font (hoặc nhấn tổ hợp phím Ctrl + D để mở hộp thoại Font đầy đủ).",
+      "image": null
+    },
+    {
+      "id": "lt_w11",
+      "category": "ltnc",
+      "num": 1,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Đang gõ văn bản trong Microsoft Word 2010 và dưới chân những ký tự bạn đang gõ xuất hiện các dấu xanh là vì:",
+      "options": {
+        "A": "Dấu xanh là biểu hiện của vấn đề chính tả",
+        "B": "Dấu xanh là do bạn đã dùng sai từ tiếng Anh",
+        "C": "Dấu xanh là do máy tính bị virus",
+        "D": "Dấu xanh là do bạn gõ sai quy tắc ngữ pháp"
+      },
+      "answer": "D",
+      "explanation": "Trong Microsoft Word, đường gạch lượn sóng màu XANH (green wavy underline) báo lỗi quy tắc ngữ pháp (Grammar), còn đường gạch lượn sóng màu ĐỎ báo lỗi chính tả (Spelling).",
+      "image": null
+    },
+    {
+      "id": "lt_w12",
+      "category": "ltnc",
+      "num": 2,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Muốn cài chức năng tự động lưu văn bản trong Microsoft Word 2010, ta dùng:",
+      "options": {
+        "A": "File\\Options\\Advanced",
+        "B": "File\\Options\\Save",
+        "C": "File\\Options\\Customize",
+        "D": "File\\Options\\Display"
+      },
+      "answer": "B",
+      "explanation": "Chức năng tự động lưu khôi phục (Save AutoRecover information every X minutes) nằm trong File → Options → Save.",
+      "image": null
+    },
+    {
+      "id": "lt_w13",
+      "category": "ltnc",
+      "num": 3,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Để thiết lập ẩn/hiện thông báo lỗi ngữ pháp, lỗi từ tự động trong Word 2010, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Proofing",
+        "B": "File\\Options\\Advanced",
+        "C": "File\\Options\\Customize",
+        "D": "File\\Options\\Display"
+      },
+      "answer": "A",
+      "explanation": "Tất cả tùy chọn kiểm tra chính tả và ngữ pháp tự động (Check spelling as you type, Mark grammar errors as you type) nằm tại File → Options → Proofing.",
+      "image": null
+    },
+    {
+      "id": "lt_w14",
+      "category": "ltnc",
+      "num": 4,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Để thiết lập thước kẻ kiểu Centimeters trong Word 2010, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Display",
+        "B": "File\\Options\\Advanced",
+        "C": "File\\Options\\Proofing",
+        "D": "File\\Options\\Customize"
+      },
+      "answer": "B",
+      "explanation": "Để đổi đơn vị đo trên thanh thước kẻ sang Centimeters, vào File → Options → Advanced → kéo xuống nhóm Display → Show measurements in units of: chọn Centimeters.",
+      "image": null
+    },
+    {
+      "id": "lt_w15",
+      "category": "ltnc",
+      "num": 5,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, những font chữ nào dùng để soạn thảo văn bản tiếng Việt khi chọn bảng mã Unicode:",
+      "options": {
+        "A": "Times New Roman, Arial, Tahoma",
+        "B": "Tahoma, Arial, .VnAvant",
+        "C": "VnTimes, Times New Roman, Arial",
+        "D": "VnTimes, .VnArial, Tahoma"
+      },
+      "answer": "A",
+      "explanation": "Bảng mã Unicode sử dụng các font chuẩn quốc tế như Times New Roman, Arial, Tahoma, Calibri, Verdana... (Các font bắt đầu bằng .Vn như .VnTimes, .VnArial thuộc bảng mã TCVN3/ABC).",
+      "image": null
+    },
+    {
+      "id": "lt_w16",
+      "category": "ltnc",
+      "num": 6,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, dòng chữ \"Cộng hòa xã hội chủ nghĩa Việt Nam\" được nhập bằng font Times New Roman, bảng mã Unicode:",
+      "options": {
+        "A": "Để hiển thị đúng bằng font .VnTimes, bạn cần sử dụng một phần mềm, ví dụ như Unikey",
+        "B": "Có thể chuyển sang font .VnTimes bằng cách bôi đen dòng chữ trên và lựa chọn .VnTimes trên thanh công cụ, các chữ đó vẫn đọc được bình thường",
+        "C": "Để chuyển font mà vẫn đọc bình thường, bạn chỉ cần nhấn Format chọn Theme",
+        "D": "Có thể nhấn chuột vào nút Home rồi chọn Font để đổi sang font .VnTimes mà các chữ đó vẫn đọc được bình thường"
+      },
+      "answer": "A",
+      "explanation": "Vì Times New Roman dùng bảng mã Unicode còn .VnTimes dùng bảng mã TCVN3 (ABC), nên nếu đổi trực tiếp font sẽ bị lỗi chữ (ký tự lạ). Bắt buộc phải dùng công cụ chuyển mã như Unikey Toolkit (Ctrl + Shift + F6).",
+      "image": null
+    },
+    {
+      "id": "lt_w17",
+      "category": "ltnc",
+      "num": 7,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Để chọn hiển thị thước kẻ cho Word 2010, ta dùng:",
+      "options": {
+        "A": "Insert",
+        "B": "Home",
+        "C": "View",
+        "D": "Page Layout"
+      },
+      "answer": "C",
+      "explanation": "Để ẩn/hiện thanh thước kẻ (Ruler) trong Word 2010, vào thẻ View → nhóm Show → đánh dấu chọn ô Ruler.",
+      "image": null
+    },
+    {
+      "id": "lt_w18",
+      "category": "ltnc",
+      "num": 8,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, khi dùng Save As sẽ cho kết quả nào?",
+      "options": {
+        "A": "Để lưu văn bản đã có tên",
+        "B": "Đổi tên văn bản",
+        "C": "Xóa văn bản",
+        "D": "Lưu văn bản với tên khác"
+      },
+      "answer": "D",
+      "explanation": "Lệnh Save As (phím tắt F12) dùng để lưu văn bản hiện tại thành một tệp mới với tên khác, thư mục khác hoặc định dạng khác (không làm mất tệp gốc).",
+      "image": null
+    },
+    {
+      "id": "lt_w19",
+      "category": "ltnc",
+      "num": 9,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, đơn vị đo trên thanh thước kẻ (Ruler) mặc định là:",
+      "options": {
+        "A": "Inches",
+        "B": "Millimeters",
+        "C": "Points",
+        "D": "Centimeters"
+      },
+      "answer": "A",
+      "explanation": "Khi mới cài đặt Word 2010 theo chuẩn mặc định (US English), đơn vị đo trên thanh thước kẻ (Ruler) là Inches. Người dùng ở Việt Nam thường vào Options → Advanced → Display để đổi sang Centimeters.",
+      "image": null
+    },
+    {
+      "id": "lt_w20",
+      "category": "ltnc",
+      "num": 10,
+      "topic": "MS Word 2010",
+      "source": "Đề LTNC 03 (DethiNC070626C2608)",
+      "question": "Trong Word 2010, lưu văn bản thành tập tin PDF, ta chọn:",
+      "options": {
+        "A": "File\\Options\\Save as\\Word 2010 97-2003 Document",
+        "B": "File\\Options\\Save as\\Word 2010 Document",
+        "C": "File\\Options\\Save as\\Word 2010 Template",
+        "D": "File\\Options\\Save as\\PDF or XPS"
+      },
+      "answer": "D",
+      "explanation": "Để xuất/lưu văn bản Word 2010 sang tệp PDF, chọn Save As và chọn kiểu tệp (Save as type) là PDF (hoặc Save & Send → Create PDF/XPS).",
+      "image": null
     }
   ]
 }

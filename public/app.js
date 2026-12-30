@@ -2,8 +2,9 @@
 
 const app = {
   db: null,
-  activeCategory: 'thnc', // Default to new subject: Tin Học Nâng Cao ('thnc'), user can switch to 'thcb' anytime
+  activeCategory: 'ltnc', // Default to newly added 'ltnc' (Đề Lý Thuyết Nâng Cao)
   activeGroupFilter: 'all',
+  activeStatusFilter: 'all', // 'all' | 'in_progress' | 'todo' | 'done'
 
   progress: {
     setStats: {},           // { [setId]: { attempts: 0, bestScore10: 0, lastScore10: 0, lastCorrect: 0, total: 40 } }
@@ -54,7 +55,7 @@ const app = {
 
   async loadDatabase() {
     try {
-      const res = await fetch('./questions_db.json?v=2');
+      const res = await fetch('./questions_db.json?v=4');
       if (res.ok) {
         this.db = await res.json();
         return;
@@ -111,6 +112,7 @@ const app = {
   selectCategory(catId) {
     this.activeCategory = catId;
     this.activeGroupFilter = 'all';
+    this.activeStatusFilter = 'all';
     localStorage.setItem('tn_active_category', catId);
     this.renderDashboard();
   },
@@ -118,6 +120,37 @@ const app = {
   setGroupFilter(groupKey) {
     this.activeGroupFilter = groupKey;
     this.renderDashboard();
+  },
+
+  setStatusFilter(statusKey) {
+    this.activeStatusFilter = statusKey;
+    this.renderDashboard();
+  },
+
+  getSetStatus(set) {
+    const st = this.progress.setStats[set.id];
+    const savedSession = this.progress.inProgressSessions && this.progress.inProgressSessions[set.id];
+    let answeredInSession = 0;
+    if (savedSession && savedSession.userAnswers) {
+      answeredInSession = Object.values(savedSession.userAnswers).filter(a => a && a.answered).length;
+    }
+    const isInProgress = Boolean(savedSession && answeredInSession > 0 && answeredInSession < set.questionIds.length);
+    const isDone = Boolean(st && st.attempts > 0);
+    let status = 'todo';
+    if (isInProgress) status = 'in_progress';
+    else if (isDone) status = 'done';
+
+    return {
+      status,
+      isInProgress,
+      isDone,
+      answeredInSession,
+      attempts: st ? (st.attempts || 0) : 0,
+      bestScore10: st ? (st.bestScore10 || 0) : 0,
+      bestCorrect: st ? (st.bestCorrect || 0) : 0,
+      lastScore10: st ? (st.lastScore10 || 0) : 0,
+      total: (st && st.total) ? st.total : set.questionIds.length
+    };
   },
 
   saveCurrentQuizSession() {
@@ -237,7 +270,21 @@ const app = {
     this.switchView('view-dashboard');
   },
 
+  getCategoryMeta(catId) {
+    if (catId === 'ltnc') {
+      return { label: 'Đề Lý Thuyết Nâng Cao', icon: '📘', pillClass: 'type-ltnc' };
+    }
+    if (catId === 'thnc') {
+      return { label: 'Đề Nâng Cao', icon: '🚀', pillClass: 'type-thnc' };
+    }
+    return { label: 'Đề Thi THCB', icon: '💻', pillClass: 'type-thcb' };
+  },
+
   getSetSubGroup(set) {
+    if (set.category === 'ltnc') {
+      if (set.number <= 3) return 'orig';
+      return 'synth';
+    }
     if (set.category === 'thnc') {
       if (set.number <= 4) return 'orig';
       if (set.number <= 6) return 'outline';
@@ -282,29 +329,46 @@ const app = {
 
     const heroCard = document.getElementById('hero-card');
     heroCard.classList.toggle('hero-thnc', cat.id === 'thnc');
+    heroCard.classList.toggle('hero-ltnc', cat.id === 'ltnc');
 
-    document.getElementById('hero-tag').textContent = cat.id === 'thnc'
-      ? '🚀 CHỦ ĐỀ MỚI • CHỨNG CHỈ ỨNG DỤNG CNTT NÂNG CAO • CHUẨN ĐÁP ÁN 100%'
-      : '💻 CHỨNG CHỈ ỨNG DỤNG CNTT CƠ BẢN • CHUẨN ĐÁP ÁN 100%';
-    document.getElementById('hero-title').textContent = `Hệ Thống Luyện Thi ${cat.shortName}`;
+    const meta = this.getCategoryMeta(cat.id);
+    const heroTagMap = {
+      ltnc: '📘 ĐỀ LÝ THUYẾT NÂNG CAO • TỪ THƯ MỤC LYTHUYET_UPDATE • ĐÃ CHUẨN HÓA ĐÁP ÁN',
+      thnc: '🚀 ĐỀ NÂNG CAO • CHỨNG CHỈ CNTT NÂNG CAO • CHUẨN ĐÁP ÁN 100%',
+      thcb: '💻 ĐỀ THI THCB • CHỨNG CHỈ CNTT CƠ BẢN • CHUẨN ĐÁP ÁN 100%'
+    };
+    document.getElementById('hero-tag').textContent = heroTagMap[cat.id] || heroTagMap.thcb;
+    document.getElementById('hero-title').textContent = `Danh Sách ${meta.label}`;
     document.getElementById('hero-desc').textContent = cat.description;
 
     document.getElementById('stat-total-sets').textContent = cat.totalSets;
     document.getElementById('stat-total-questions').textContent = cat.totalQuestions;
-    document.getElementById('sets-section-heading').textContent = `Danh Sách ${cat.totalSets} Bộ Đề Cố Định - ${cat.shortName}`;
+    document.getElementById('sets-section-heading').textContent = `Phân Loại ${cat.totalSets} ${meta.label}`;
 
-    document.getElementById('pdf-card-title').textContent = `📄 Tài liệu PDF gốc của chủ đề ${cat.shortName}`;
+    document.getElementById('pdf-card-title').textContent = cat.id === 'ltnc'
+      ? '📁 Nguồn đề Đề Lý Thuyết Nâng Cao'
+      : `📄 Tài liệu PDF gốc - ${cat.shortName}`;
     const pdfWrap = document.getElementById('pdf-links-container');
-    pdfWrap.innerHTML = (cat.pdfs || []).map(p =>
-      `<a href="${p.file}" target="_blank" class="pdf-btn">${this.escapeHtml(p.label)}</a>`
-    ).join('');
+    if (cat.pdfs && cat.pdfs.length > 0) {
+      pdfWrap.innerHTML = cat.pdfs.map(p =>
+        `<a href="${p.file}" target="_blank" class="pdf-btn">${this.escapeHtml(p.label)}</a>`
+      ).join('');
+    } else {
+      pdfWrap.innerHTML = `<span class="pdf-btn" style="cursor:default;">📁 Thư mục: lythuyet_update (ketquade1, ketquade2, ketquade3)</span>`;
+    }
   },
 
   renderSubGroupFilters(catSets) {
     const filterEl = document.getElementById('set-group-filters');
     if (!filterEl) return;
 
-    const groups = this.activeCategory === 'thnc'
+    const groups = this.activeCategory === 'ltnc'
+      ? [
+          { key: 'all', label: `Tất cả (${catSets.length} bộ đề)` },
+          { key: 'orig', label: '📄 3 Đề Gốc (ketquade1, 2, 3)' },
+          { key: 'synth', label: '🌟 Tổng Hợp 60 Câu Không Trùng' }
+        ]
+      : this.activeCategory === 'thnc'
       ? [
           { key: 'all', label: `Tất cả (${catSets.length} bộ đề)` },
           { key: 'orig', label: '📄 4 Đề Thi Gốc NC' },
@@ -324,6 +388,122 @@ const app = {
     ).join('');
   },
 
+  renderStatusFilters(catSets) {
+    const el = document.getElementById('set-status-filters');
+    if (!el) return;
+
+    const counts = { all: catSets.length, in_progress: 0, todo: 0, done: 0 };
+    catSets.forEach(s => {
+      const info = this.getSetStatus(s);
+      counts[info.status]++;
+    });
+
+    const items = [
+      { key: 'all', cls: 'st-all', label: `📋 Tất cả (${counts.all})` },
+      { key: 'todo', cls: 'st-todo', label: `🆕 Chưa làm (${counts.todo})` },
+      { key: 'in_progress', cls: 'st-progress', label: `⏳ Đang làm dở (${counts.in_progress})` },
+      { key: 'done', cls: 'st-done', label: `✅ Đã làm rồi (${counts.done})` }
+    ];
+
+    el.innerHTML = items.map(it => `
+      <button
+        class="status-pill ${it.cls} ${this.activeStatusFilter === it.key ? 'active' : ''}"
+        onclick="app.setStatusFilter('${it.key}')"
+      >
+        ${it.label}
+      </button>
+    `).join('');
+  },
+
+  renderSetCard(set) {
+    const info = this.getSetStatus(set);
+    const questions = set.questionIds.map(id => this.db.questions[id]).filter(Boolean);
+    const meta = this.getCategoryMeta(set.category);
+    const typeLabel = meta.label;
+    const numPadded = String(set.number).padStart(2, '0');
+
+    const topicCounts = {};
+    questions.forEach(q => {
+      topicCounts[q.topic] = (topicCounts[q.topic] || 0) + 1;
+    });
+    const topicChipsHtml = Object.entries(topicCounts)
+      .map(([topic, cnt]) => `<span class="topic-chip">${topic}: <b>${cnt}</b></span>`)
+      .join('');
+
+    let statusBadgeHtml = `<span class="set-status-badge badge-todo">🆕 Chưa làm</span>`;
+    let cardStatusClass = 'status-todo';
+    let statsHtml = `
+      <span>Trạng thái: <strong>Chưa làm lần nào</strong></span>
+      <span><strong>${set.questionIds.length} câu cố định</strong></span>
+    `;
+    let actionsHtml = `
+      <button class="btn-start-set" onclick="app.startFixedSet('${set.id}')">
+        ▶️ Vào Làm Đề
+      </button>
+      <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách câu cố định của đề này">
+        👁️ Xem Đề
+      </button>
+    `;
+
+    if (info.status === 'in_progress') {
+      cardStatusClass = 'status-in-progress';
+      statusBadgeHtml = `<span class="set-status-badge badge-progress">⏳ Đang làm ${info.answeredInSession}/${set.questionIds.length}</span>`;
+      statsHtml = `
+        <span style="color: var(--warning); font-weight: 700;">⏳ Đang làm dở: ${info.answeredInSession}/${set.questionIds.length} câu</span>
+        <span>${info.isDone ? `Cao nhất: <b>${info.bestScore10.toFixed(1)}/10</b>` : `<strong>${set.questionIds.length} câu</strong>`}</span>
+      `;
+      actionsHtml = `
+        <button class="btn-start-set btn-continue" onclick="app.resumeSavedSession('${set.id}')" title="Làm tiếp từ câu ${info.answeredInSession + 1} đang làm dở">
+          ▶️ Làm Tiếp (${info.answeredInSession}/${set.questionIds.length})
+        </button>
+        <button class="btn-preview-set" onclick="app.startFixedSet('${set.id}', true)" title="Xáo lại câu hỏi và làm mới từ câu 1">
+          🔀 Làm Mới
+        </button>
+        <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách câu cố định của đề này">
+          👁️
+        </button>
+      `;
+    } else if (info.status === 'done') {
+      cardStatusClass = 'status-done';
+      statusBadgeHtml = `<span class="set-status-badge badge-done">✅ Đã làm (${info.attempts} lần)</span>`;
+      statsHtml = `
+        <span style="color: var(--success); font-weight: 700;">✅ Đã hoàn thành</span>
+        <span>Cao nhất: <strong style="color: var(--success)">${info.bestScore10.toFixed(1)}/10</strong> (${info.bestCorrect}/${info.total} câu)</span>
+      `;
+      actionsHtml = `
+        <button class="btn-start-set btn-retry" onclick="app.startFixedSet('${set.id}')">
+          🔄 Làm Lại Đề (Đã Làm)
+        </button>
+        <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách câu cố định của đề này">
+          👁️ Xem Đề
+        </button>
+      `;
+    }
+
+    return `
+      <article class="set-card ${cardStatusClass}">
+        <div class="set-card-top">
+          <div class="set-badges-row">
+            <span class="set-type-pill ${meta.pillClass}">
+              ${meta.icon} ${typeLabel} ${numPadded}
+            </span>
+            ${statusBadgeHtml}
+          </div>
+          <h4 class="set-title">${this.escapeHtml(set.title)}</h4>
+          <p class="set-subtitle">${this.escapeHtml(set.subtitle)}</p>
+          <div class="set-topic-chips">${topicChipsHtml}</div>
+        </div>
+
+        <div>
+          <div class="set-stats-bar">${statsHtml}</div>
+          <div class="set-card-actions">
+            ${actionsHtml}
+          </div>
+        </div>
+      </article>
+    `;
+  },
+
   renderDashboard() {
     if (!this.db) return;
     this.renderCategoryTabs();
@@ -331,96 +511,75 @@ const app = {
     this.updateHeaderBadges();
 
     const catSets = this.db.sets.filter(s => (s.category || 'thcb') === this.activeCategory);
+    this.renderStatusFilters(catSets);
     this.renderSubGroupFilters(catSets);
 
-    const visibleSets = this.activeGroupFilter === 'all'
+    const groupFiltered = this.activeGroupFilter === 'all'
       ? catSets
       : catSets.filter(s => this.getSetSubGroup(s) === this.activeGroupFilter);
+
+    const inProgressSets = groupFiltered.filter(s => this.getSetStatus(s).status === 'in_progress');
+    const todoSets = groupFiltered.filter(s => this.getSetStatus(s).status === 'todo');
+    const doneSets = groupFiltered.filter(s => this.getSetStatus(s).status === 'done');
 
     const grid = document.getElementById('sets-grid');
     if (!grid) return;
 
-    grid.innerHTML = visibleSets.map(set => {
-      const st = this.progress.setStats[set.id];
-      const savedSession = this.progress.inProgressSessions && this.progress.inProgressSessions[set.id];
-      const questions = set.questionIds.map(id => this.db.questions[id]).filter(Boolean);
-
-      let answeredInSession = 0;
-      if (savedSession && savedSession.userAnswers) {
-        answeredInSession = Object.values(savedSession.userAnswers).filter(a => a && a.answered).length;
+    const sections = [
+      {
+        key: 'in_progress',
+        title: '⏳ Đề Đang Làm Dở',
+        desc: 'Tiếp tục hoàn thành các bài đang làm dở trước khi sang đề mới',
+        cls: 'sec-progress',
+        sets: inProgressSets
+      },
+      {
+        key: 'todo',
+        title: '🆕 Đề Chưa Làm',
+        desc: 'Các đề mới tinh chưa làm lần nào — hãy ưu tiên chọn trong mục này',
+        cls: 'sec-todo',
+        sets: todoSets
+      },
+      {
+        key: 'done',
+        title: '✅ Đề Đã Làm Rồi',
+        desc: 'Tách riêng ra đây để bạn không bị chọn nhầm đề đã hoàn thành',
+        cls: 'sec-done',
+        sets: doneSets
       }
-      const hasResume = savedSession && answeredInSession > 0 && answeredInSession < set.questionIds.length;
+    ];
 
-      const topicCounts = {};
-      questions.forEach(q => {
-        topicCounts[q.topic] = (topicCounts[q.topic] || 0) + 1;
-      });
+    const visibleSections = sections.filter(sec => {
+      if (this.activeStatusFilter !== 'all') {
+        return sec.key === this.activeStatusFilter;
+      }
+      return sec.sets.length > 0;
+    });
 
-      const topicChipsHtml = Object.entries(topicCounts)
-        .map(([topic, cnt]) => `<span class="topic-chip">${topic}: <b>${cnt}</b></span>`)
-        .join('');
-
-      let statsHtml = `
-        <span>Chưa làm lần nào</span>
-        <span><strong>${set.questionIds.length} câu cố định</strong></span>
+    if (visibleSections.length === 0 || visibleSections.every(s => s.sets.length === 0)) {
+      grid.innerHTML = `
+        <div class="empty-section-state">
+          <div style="font-size: 2rem; margin-bottom: 6px;">📭</div>
+          <strong>Không có đề thi nào trong mục lọc này.</strong>
+          <p>Hãy chuyển sang bộ lọc trạng thái khác hoặc nhấn <b>"Tất cả"</b> để xem đầy đủ danh sách đề.</p>
+        </div>
       `;
-      if (st && st.attempts > 0) {
-        statsHtml = `
-          <span>Đã luyện: <strong>${st.attempts} lần</strong></span>
-          <span>Cao nhất: <strong style="color: var(--success)">${st.bestScore10.toFixed(1)}/10</strong> (${st.bestCorrect}/${st.total} câu)</span>
-        `;
-      }
-      if (hasResume) {
-        statsHtml = `
-          <span style="color: var(--warning); font-weight: 700;">⏳ Đang làm dở: ${answeredInSession}/${set.questionIds.length} câu</span>
-          <span>${st && st.attempts > 0 ? `Cao nhất: <b>${st.bestScore10.toFixed(1)}/10</b>` : `<strong>${set.questionIds.length} câu</strong>`}</span>
-        `;
-      }
+      return;
+    }
 
-      const actionsHtml = hasResume
-        ? `
-          <button class="btn-start-set" style="background: var(--success);" onclick="app.resumeSavedSession('${set.id}')" title="Làm tiếp từ câu ${answeredInSession + 1} đang làm dở">
-            ▶️ Làm Tiếp (${answeredInSession}/${set.questionIds.length})
-          </button>
-          <button class="btn-preview-set" onclick="app.startFixedSet('${set.id}', true)" title="Xáo lại câu hỏi và làm mới từ câu 1">
-            🔀 Làm Mới
-          </button>
-          <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách câu cố định của đề này">
-            👁️
-          </button>
-        `
-        : `
-          <button class="btn-start-set" onclick="app.startFixedSet('${set.id}')">
-            🔀 Vào Làm Đề (Xáo Câu)
-          </button>
-          <button class="btn-preview-set" onclick="app.openSetPreview('${set.id}')" title="Xem danh sách câu cố định của đề này">
-            👁️ Xem Đề
-          </button>
-        `;
-
-      const prefixLabel = set.category === 'thnc' ? `Đề NC ${set.number}` : `Đề CB ${set.number}`;
-
-      return `
-        <article class="set-card">
-          <div class="set-card-top">
-            <div class="set-badges-row">
-              <span class="set-num-badge ${set.color}">📌 ${prefixLabel} • ${set.badge}</span>
-              <span class="set-fixed-tag">🔒 Cố định ${set.questionIds.length} câu</span>
-            </div>
-            <h4 class="set-title">${set.title}</h4>
-            <p class="set-subtitle">${set.subtitle}</p>
-            <div class="set-topic-chips">${topicChipsHtml}</div>
-          </div>
-
+    grid.innerHTML = visibleSections.map(sec => `
+      <div class="sets-section-block ${sec.cls}">
+        <div class="sets-section-header">
           <div>
-            <div class="set-stats-bar">${statsHtml}</div>
-            <div class="set-card-actions">
-              ${actionsHtml}
-            </div>
+            <h4 class="sets-section-title">${sec.title} <span class="sets-section-count">${sec.sets.length} đề</span></h4>
+            <p class="sets-section-desc">${sec.desc}</p>
           </div>
-        </article>
-      `;
-    }).join('');
+        </div>
+        <div class="sets-grid">
+          ${sec.sets.map(s => this.renderSetCard(s)).join('')}
+        </div>
+      </div>
+    `).join('');
   },
 
   startFixedSet(setId, confirmResetIfInProgress = false) {
@@ -470,8 +629,8 @@ const app = {
     const catWrongQs = allWrongQs.filter(q => (q.category || 'thcb') === this.activeCategory);
     const targetQs = catWrongQs.length > 0 ? catWrongQs : allWrongQs;
     const catLabel = catWrongQs.length > 0
-      ? (this.activeCategory === 'thnc' ? 'Tin Học Nâng Cao' : 'Tin Học Cơ Bản')
-      : 'Tất Cả Chủ Đề';
+      ? this.getCategoryMeta(this.activeCategory).label
+      : 'Tất Cả Đề';
 
     this.activeSet = {
       id: 'wrong_review',
@@ -548,7 +707,8 @@ const app = {
     this.updateLiveScoreCounters();
     this.renderQuestionDots();
 
-    const catTag = q.category === 'thnc' ? '🚀 Nâng Cao' : '💻 Cơ Bản';
+    const meta = this.getCategoryMeta(q.category);
+    const catTag = `${meta.icon} ${meta.label}`;
     document.getElementById('q-topic-tag').textContent = `${catTag} • ${q.topic}`;
     document.getElementById('q-source-tag').textContent = `Nguồn: ${q.source} • Câu ${q.num}`;
     document.getElementById('q-text').textContent = `Câu ${this.currentIndex + 1}: ${q.question}`;
@@ -915,7 +1075,8 @@ const app = {
     const set = this.db.sets.find(s => s.id === setId);
     if (!set) return;
 
-    document.getElementById('preview-set-badge').textContent = `Đề số ${set.number} • ${set.badge}`;
+    const meta = this.getCategoryMeta(set.category);
+    document.getElementById('preview-set-badge').textContent = `${meta.label} ${String(set.number).padStart(2, '0')}`;
     document.getElementById('preview-set-title').textContent = set.title;
 
     const btnStart = document.getElementById('preview-start-btn');
@@ -1036,7 +1197,8 @@ const app = {
         </div>`;
       }).join('');
 
-      const catTag = q.category === 'thnc' ? '🚀 Nâng Cao' : '💻 Cơ Bản';
+      const meta = this.getCategoryMeta(q.category);
+    const catTag = `${meta.icon} ${meta.label}`;
 
       return `
         <div class="review-item item-correct">

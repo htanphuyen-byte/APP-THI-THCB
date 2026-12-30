@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Thi Trắc Nghiệm Tin Học - Cơ Bản & Nâng Cao</title>
+  <title>Ôn Thi Trắc Nghiệm - Đề Lý Thuyết NC, Đề Nâng Cao & Đề Thi THCB</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=4" />
 </head>
 <body>
   <!-- Top Header -->
@@ -16,8 +16,8 @@
       <div class="brand" id="btn-home-logo" title="Về trang chủ danh sách các bộ đề">
         <div class="brand-icon">💻</div>
         <div>
-          <h1 class="brand-title">Trắc Nghiệm Tin Học (CB & NC)</h1>
-          <p class="brand-subtitle">2 Chủ Đề (Cơ Bản & Nâng Cao) • 22 Bộ Đề Cố Định • 348 Câu Có Giải Thích Chi Tiết</p>
+          <h1 class="brand-title">Trắc Nghiệm Tin Học</h1>
+          <p class="brand-subtitle">3 nhóm: Đề Lý Thuyết Nâng Cao (4 đề) • Đề Nâng Cao (12 đề) • Đề Thi THCB (10 đề) • 408 Câu</p>
         </div>
       </div>
 
@@ -29,7 +29,7 @@
           <span>🔥</span> Câu Hay Sai <span class="badge-pill" id="wrong-count-badge">0</span>
         </button>
         <button class="nav-btn" id="nav-bank" onclick="app.showQuestionBank()">
-          <span>🔍</span> Tra Cứu 348 Câu
+          <span>🔍</span> Tra Cứu 408 Câu
         </button>
       </nav>
     </div>
@@ -38,9 +38,9 @@
   <main class="container main-content">
     <!-- VIEW 1: DASHBOARD -->
     <section id="view-dashboard" class="view-section">
-      <!-- Category / Subject Switcher (Chủ đề Cơ Bản vs Chủ đề Nâng Cao mới) -->
+      <!-- Category / Subject Switcher (Đề Lý Thuyết Nâng Cao vs Đề Nâng Cao vs Đề Thi THCB) -->
       <div class="category-switcher-wrap">
-        <div class="category-switcher-label">🎯 CHỌN CHỦ ĐỀ / CHỨNG CHỈ ÔN THI:</div>
+        <div class="category-switcher-label">🎯 CHỌN NHÓM ĐỀ THI (PHÂN RÕ 3 LOẠI):</div>
         <div id="category-tabs" class="category-tabs">
           <!-- Rendered dynamically by app.js -->
         </div>
@@ -98,11 +98,14 @@
         </div>
       </div>
 
+      <!-- Completion Status Filter Pills (Tránh làm lộn đề đã làm rồi) -->
+      <div id="set-status-filters" class="set-status-filters"></div>
+
       <!-- Sub-group Quick Filter Pills -->
       <div id="set-group-filters" class="set-group-filters"></div>
 
-      <!-- Fixed Exam Sets Grid -->
-      <div id="sets-grid" class="sets-grid">
+      <!-- Fixed Exam Sets Grouped by Status (Đang làm dở / Chưa làm / Đã làm rồi) -->
+      <div id="sets-grid" class="sets-sections-wrap">
         <!-- Rendered by app.js -->
       </div>
 
@@ -266,8 +269,8 @@
     <section id="view-bank" class="view-section hidden">
       <div class="bank-header-card">
         <div>
-          <h2>🔍 Tra Cứu Toàn Bộ 348 Câu Hỏi (Cơ Bản & Nâng Cao)</h2>
-          <p>Lọc nhanh theo Chủ đề lớn (Tin Học Nâng Cao / Tin Học Cơ Bản), theo từng Bộ Đề Cố Định, mảng kiến thức hoặc tìm theo từ khóa.</p>
+          <h2>🔍 Tra Cứu Toàn Bộ 408 Câu Hỏi</h2>
+          <p>Lọc nhanh theo nhóm đề (Đề Lý Thuyết Nâng Cao / Đề Nâng Cao / Đề Thi THCB), theo từng bộ đề, mảng kiến thức hoặc tìm theo từ khóa.</p>
         </div>
         <div class="bank-controls">
           <input
@@ -278,9 +281,10 @@
             oninput="app.renderQuestionBank()"
           />
           <select id="bank-category-filter" class="select-input" onchange="app.onBankCategoryChange()">
-            <option value="all">🌐 Tất cả chủ đề (348 câu)</option>
-            <option value="thnc">🚀 Tin Học Nâng Cao (228 câu)</option>
-            <option value="thcb">💻 Tin Học Cơ Bản (120 câu)</option>
+            <option value="all">🌐 Tất cả (408 câu)</option>
+            <option value="ltnc">📘 Đề Lý Thuyết Nâng Cao (60 câu)</option>
+            <option value="thnc">🚀 Đề Nâng Cao (228 câu)</option>
+            <option value="thcb">💻 Đề Thi THCB (120 câu)</option>
           </select>
           <select id="bank-set-filter" class="select-input" onchange="app.renderQuestionBank()">
             <option value="all">Tất cả bộ đề</option>
@@ -292,7 +296,7 @@
       </div>
 
       <div class="bank-count-bar">
-        Đang hiển thị <strong id="bank-match-count">348</strong> câu hỏi
+        Đang hiển thị <strong id="bank-match-count">408</strong> câu hỏi
       </div>
 
       <div id="bank-list-container" class="review-items-container"></div>
@@ -317,6 +321,6 @@
     </div>
   </div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
