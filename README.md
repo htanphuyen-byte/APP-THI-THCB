@@ -1,51 +1,60 @@
-# 💻 Ứng Dụng Web Luyện Thi Trắc Nghiệm Tin Học (10 Bộ Đề Cố Định)
+# 💻 Ứng Dụng Web Luyện Thi Trắc Nghiệm Tin Học
 
-Ứng dụng web học và luyện thi trắc nghiệm Tin học được xây dựng dựa trên 100% câu hỏi và bảng đáp án gốc từ 3 tệp đề thi:
-- `2512.Ca1.pdf` (40 câu)
-- `2512.Ca2.pdf` (40 câu)
-- `2512.Ca3.pdf` (40 câu)
+Ứng dụng web học và luyện thi trắc nghiệm Tin học với **3 nhóm đề tách biệt rõ ràng**, **26 bộ đề cố định** và **408 câu hỏi duy nhất** có giải thích lý thuyết chi tiết ngay khi chọn đáp án.
 
 ---
 
-## ✨ Tính năng đúng theo yêu cầu của bạn
+## 📚 3 Nhóm Đề Thi
 
-1. **Làm từng câu một (Xong 1 câu mới chuyển qua câu mới)**:
-   - Nút **"Câu tiếp theo"** và các chấm câu hỏi phía sau sẽ bị khóa cho đến khi bạn tick chọn đáp án của câu hiện tại.
-2. **Giải thích lý thuyết chi tiết ngay lập tức**:
-   - Ngay khi bạn chọn 1 đáp án (dù chọn **Đúng** hay **Sai**), hệ thống sẽ tô màu đáp án đúng, đánh dấu đáp án bạn chọn và hiển thị ngay **khung Giải thích lý thuyết chi tiết** để bạn hiểu bản chất.
-3. **Chia thành 10 Bộ Đề Cố Định (Mỗi đề 40 câu - Đầy đủ 100% câu hỏi của cả 3 bộ đề)**:
-   - **Bộ Đề 01**: Chuẩn Gốc Ca 1 (40 câu nguyên bản `2512.Ca1.pdf`)
-   - **Bộ Đề 02**: Chuẩn Gốc Ca 2 (40 câu nguyên bản `2512.Ca2.pdf`)
-   - **Bộ Đề 03**: Chuẩn Gốc Ca 3 (40 câu nguyên bản `2512.Ca3.pdf`)
-   - **Bộ Đề 04 → 07**: 4 bộ đề Tổng Hợp Toàn Diện (40 câu cố định/đề, chia đều và phủ kín 100% toàn bộ 120 câu hỏi của 3 ca thi)
-   - **Bộ Đề 08**: Trọng Tâm MS Word & Kiến Thức Máy Tính - Mạng (40 câu cố định)
-   - **Bộ Đề 09**: Trọng Tâm MS Excel & MS PowerPoint (40 câu cố định)
-   - **Bộ Đề 10**: Đề Thi Thử Tổng Hợp Chuẩn Cấu Trúc (40 câu cố định: 10 Word + 10 Excel + 10 PowerPoint + 10 Máy tính)
-   - Danh sách câu hỏi thuộc mỗi đề được lưu cố định vĩnh viễn trong `data/questions_db.json` để bất cứ khi nào bạn muốn ôn lại đề nào thì tập câu hỏi của đề đó vẫn giữ nguyên 100%.
-4. **Tự động xáo thứ tự câu hỏi mỗi lần nhấn vào làm đề**:
-   - Mỗi lần bạn nhấn **"Vào Làm Đề (Xáo Câu)"** hoặc **"Làm lại đề này"**, thứ tự 40 câu hỏi bên trong bộ đề đó sẽ được xáo trộn ngẫu nhiên mới.
-   - Ngoài ra còn có nút tùy chọn **"Đảo cả vị trí đáp án A/B/C/D"** nếu bạn muốn chống học vẹt vị trí đáp án.
-5. **Chế độ Ôn Câu Hay Sai & Tra cứu nhanh 120 câu**:
-   - Tự động lưu lại những câu bạn làm sai vào mục **"🔥 Câu Hay Sai"** trên thanh menu để bạn luyện riêng.
-   - Hỗ trợ phím tắt bàn phím cực nhạy: nhấn **`A, B, C, D`** (hoặc **`1, 2, 3, 4`**) để chọn đáp án, nhấn **`Enter`** hoặc **`Space`** để qua câu tiếp theo.
+### 1. 📘 Đề Lý Thuyết Nâng Cao (`ltnc` — 60 câu duy nhất • 4 đề)
+Trích xuất từ thư mục `lythuyet_update` (`ketquade1`, `ketquade2`, `ketquade3` — các đề Excel 2010, PowerPoint 2010, MS Project 2010, Word 2010). Toàn bộ đáp án đã được kiểm tra và chuẩn hóa lại theo kiến thức chuẩn Microsoft Office/Project 2010 kèm giải thích chi tiết:
+- **Đề Lý Thuyết Nâng Cao 01** (`ketquade1` · mã `DethiNC070626C1607`): 40 câu nguyên bản
+- **Đề Lý Thuyết Nâng Cao 02** (`ketquade2` · mã `DethiNC070626C2608`): 40 câu nguyên bản
+- **Đề Lý Thuyết Nâng Cao 03** (`ketquade3` · mã `DethiNC070626C2608`): 40 câu nguyên bản
+- **Đề Lý Thuyết Nâng Cao 04**: 60 câu tổng hợp đầy đủ **không trùng lặp**
+
+### 2. 🚀 Đề Nâng Cao (`thnc` — 228 câu duy nhất • 12 đề)
+Tổng hợp từ 4 đề thi gốc CNTT Nâng Cao (`NC07092025C2908.pdf`, `NC14092024C10914.pdf`, `NC22062024C1622.pdf`, `NC24122023C11224.pdf`) và đề cương ôn tập (`On_trac_nghiem_NC_sua.pdf`):
+- **Đề Nâng Cao 01 → 04**: 4 đề thi gốc (40 câu/đề)
+- **Đề Nâng Cao 05 → 06**: 2 đề cương ôn tập NC (Word & PowerPoint, Excel & MS Project)
+- **Đề Nâng Cao 07 → 10**: 4 bộ chuyên đề (MS Excel NC, MS Project, MS PowerPoint NC, MS Word NC)
+- **Đề Nâng Cao 11 → 12**: 2 đề thi thử tổng hợp CNTT Nâng Cao
+
+### 3. 💻 Đề Thi THCB (`thcb` — 120 câu duy nhất • 10 đề)
+Tổng hợp từ 3 ca thi gốc Tin Học Cơ Bản (`2512.Ca1.pdf`, `2512.Ca2.pdf`, `2512.Ca3.pdf`):
+- **Đề Thi THCB 01 → 03**: 3 đề chuẩn gốc Ca 1, Ca 2, Ca 3 (40 câu/đề)
+- **Đề Thi THCB 04 → 07**: 4 bộ đề tổng hợp toàn diện (40 câu/đề, phủ kín 120 câu gốc)
+- **Đề Thi THCB 08**: Trọng tâm MS Word & Kiến thức máy tính - mạng
+- **Đề Thi THCB 09**: Trọng tâm MS Excel & MS PowerPoint
+- **Đề Thi THCB 10**: Thi thử tổng hợp chuẩn cấu trúc
 
 ---
 
-## 🚀 Cách khởi chạy Server trong VS Code (Rất đơn giản)
+## ✨ Tính năng nổi bật
 
-### Cách 1: Nhấn đúp chuột chạy ngay (Nhanh nhất)
-- Nhấn đúp vào file **`KHOI_CHAY_WEB.bat`** trong thư mục này.
-- Trình duyệt sẽ tự động mở địa chỉ: **http://localhost:3000**
+- **Phân loại rõ ràng, tránh làm nhầm đề đã làm:**
+  - Bộ lọc trạng thái ngay trên dashboard: **`Tất cả`** · **`Chưa làm`** · **`Đang làm dở`** · **`Đã làm rồi`**.
+  - Tự động tách các đề thành 3 khu vực riêng biệt (**⏳ Đề Đang Làm Dở**, **🆕 Đề Chưa Làm**, **✅ Đề Đã Làm Rồi**), hiển thị rõ số lần làm, điểm cao nhất và nút **`Làm Lại Đề (Đã Làm)`** để không bị chọn nhầm đề mới.
+- **Làm từng câu một:** Khóa nút chuyển câu cho đến khi chọn đáp án của câu hiện tại.
+- **Giải thích lý thuyết ngay lập tức:** Khi chọn **Đúng** hay **Sai**, hệ thống tô màu kết quả và hiện khung giải thích chi tiết bản chất kiến thức.
+- **Xáo câu & đảo đáp án:** Tự động xáo ngẫu nhiên thứ tự câu hỏi mỗi lần vào làm; hỗ trợ tùy chọn **"Đảo cả vị trí đáp án A/B/C/D"**.
+- **Tự lưu & làm tiếp:** Tự động lưu tiến độ đang làm dở (`localStorage` và `data/user_progress.json` khi chạy qua server Node.js) để không mất bài khi tắt tab.
+- **Ôn câu hay sai & Tra cứu 408 câu:** Tự động gom các câu làm sai vào mục **🔥 Câu Hay Sai** và hỗ trợ tìm kiếm/lọc nhanh theo nhóm đề, bộ đề hoặc mảng kiến thức.
+- **Phím tắt tiện lợi:** Nhấn `A, B, C, D` (hoặc `1, 2, 3, 4`) để chọn đáp án; `Enter` / `Space` / `→` để qua câu tiếp theo; `←` để xem lại câu trước.
 
-### Cách 2: Chạy bằng Terminal trong VS Code
-1. Mở thư mục `Trắc Nghiệm Tin Học` bằng **VS Code**.
-2. Mở Terminal trong VS Code (`Ctrl + ~` hoặc `Ctrl + J`).
-3. Gõ lệnh:
-   ```bash
-   npm start
-   ```
-   *(Hoặc `node server.js`)*
-4. Mở trình duyệt truy cập: **http://localhost:3000**
+---
 
-### Cách 3: Nhấn phím `F5` trong VS Code
-- Dự án đã được cấu hình sẵn `.vscode/launch.json`. Bạn chỉ cần nhấn **`F5`** (Run and Debug) trong VS Code là server tự động chạy!
+## 🚀 Cách khởi chạy Local
+
+### Cách 1: Nhấn đúp chuột (Nhanh nhất)
+- Nhấn đúp vào tệp **`KHOI_CHAY_WEB.bat`**.
+- Trình duyệt sẽ tự động mở: **http://localhost:3000**
+
+### Cách 2: Dùng Terminal trong VS Code
+```bash
+npm start
+```
+*(Hoặc `node server.js`)*
+
+### Cách 3: Nhấn `F5` trong VS Code
+- Dự án đã có sẵn cấu hình `.vscode/launch.json`.
