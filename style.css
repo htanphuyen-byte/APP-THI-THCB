@@ -154,8 +154,8 @@ body {
 
 /* Main Content */
 .main-content {
-  padding-top: 24px;
-  padding-bottom: 60px;
+  padding-top: 20px;
+  padding-bottom: 40px;
 }
 
 /* Hero Card */
@@ -163,13 +163,13 @@ body {
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
   color: #fff;
   border-radius: 18px;
-  padding: 26px 28px;
+  padding: 22px 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   box-shadow: var(--shadow-md);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
@@ -476,53 +476,6 @@ body {
   border-color: var(--primary-border);
 }
 
-/* PDF Sources Card */
-.pdf-sources-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 18px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.pdf-sources-card h4 {
-  font-size: 0.98rem;
-  font-weight: 700;
-  margin-bottom: 3px;
-}
-
-.pdf-sources-card p {
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-}
-
-.pdf-links {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.pdf-btn {
-  text-decoration: none;
-  background: var(--surface-alt);
-  color: var(--primary);
-  border: 1px solid var(--primary-border);
-  padding: 8px 13px;
-  border-radius: 9px;
-  font-size: 0.83rem;
-  font-weight: 600;
-  transition: all 0.15s;
-}
-
-.pdf-btn:hover {
-  background: var(--primary);
-  color: #fff;
-}
-
 /* QUIZ VIEW */
 .quiz-topbar {
   display: flex;
@@ -733,9 +686,8 @@ body {
 .q-meta-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 
@@ -746,16 +698,6 @@ body {
   font-weight: 700;
   padding: 4px 12px;
   border-radius: 8px;
-}
-
-.q-source-tag {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  background: var(--surface-alt);
-  padding: 4px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
 }
 
 .q-text {
@@ -1154,7 +1096,6 @@ body {
 .ri-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   margin-bottom: 8px;
   flex-wrap: wrap;

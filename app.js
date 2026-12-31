@@ -55,7 +55,7 @@ const app = {
 
   async loadDatabase() {
     try {
-      const res = await fetch('./questions_db.json?v=4');
+      const res = await fetch('./questions_db.json?v=5');
       if (res.ok) {
         this.db = await res.json();
         return;
@@ -333,7 +333,7 @@ const app = {
 
     const meta = this.getCategoryMeta(cat.id);
     const heroTagMap = {
-      ltnc: '📘 ĐỀ LÝ THUYẾT NÂNG CAO • TỪ THƯ MỤC LYTHUYET_UPDATE • ĐÃ CHUẨN HÓA ĐÁP ÁN',
+      ltnc: '📘 ĐỀ LÝ THUYẾT NÂNG CAO • ĐÃ CHUẨN HÓA ĐÁP ÁN',
       thnc: '🚀 ĐỀ NÂNG CAO • CHỨNG CHỈ CNTT NÂNG CAO • CHUẨN ĐÁP ÁN 100%',
       thcb: '💻 ĐỀ THI THCB • CHỨNG CHỈ CNTT CƠ BẢN • CHUẨN ĐÁP ÁN 100%'
     };
@@ -344,18 +344,6 @@ const app = {
     document.getElementById('stat-total-sets').textContent = cat.totalSets;
     document.getElementById('stat-total-questions').textContent = cat.totalQuestions;
     document.getElementById('sets-section-heading').textContent = `Phân Loại ${cat.totalSets} ${meta.label}`;
-
-    document.getElementById('pdf-card-title').textContent = cat.id === 'ltnc'
-      ? '📁 Nguồn đề Đề Lý Thuyết Nâng Cao'
-      : `📄 Tài liệu PDF gốc - ${cat.shortName}`;
-    const pdfWrap = document.getElementById('pdf-links-container');
-    if (cat.pdfs && cat.pdfs.length > 0) {
-      pdfWrap.innerHTML = cat.pdfs.map(p =>
-        `<a href="${p.file}" target="_blank" class="pdf-btn">${this.escapeHtml(p.label)}</a>`
-      ).join('');
-    } else {
-      pdfWrap.innerHTML = `<span class="pdf-btn" style="cursor:default;">📁 Thư mục: lythuyet_update (ketquade1, ketquade2, ketquade3)</span>`;
-    }
   },
 
   renderSubGroupFilters(catSets) {
@@ -365,7 +353,7 @@ const app = {
     const groups = this.activeCategory === 'ltnc'
       ? [
           { key: 'all', label: `Tất cả (${catSets.length} bộ đề)` },
-          { key: 'orig', label: '📄 3 Đề Gốc (ketquade1, 2, 3)' },
+          { key: 'orig', label: '📄 3 Đề Gốc' },
           { key: 'synth', label: '🌟 Tổng Hợp 60 Câu Không Trùng' }
         ]
       : this.activeCategory === 'thnc'
@@ -710,7 +698,6 @@ const app = {
     const meta = this.getCategoryMeta(q.category);
     const catTag = `${meta.icon} ${meta.label}`;
     document.getElementById('q-topic-tag').textContent = `${catTag} • ${q.topic}`;
-    document.getElementById('q-source-tag').textContent = `Nguồn: ${q.source} • Câu ${q.num}`;
     document.getElementById('q-text').textContent = `Câu ${this.currentIndex + 1}: ${q.question}`;
 
     const imgWrap = document.getElementById('q-image-wrap');
@@ -1017,7 +1004,6 @@ const app = {
         <div class="review-item ${isCorrect ? 'item-correct' : 'item-wrong'}">
           <div class="ri-top">
             <span class="q-topic-tag">${isCorrect ? '✅ Đúng' : '❌ Sai'} • Câu ${idx + 1} (${q.topic})</span>
-            <span class="q-source-tag">Nguồn: ${q.source} - Câu ${q.num}</span>
           </div>
           <div class="ri-qtitle">${this.escapeHtml(q.question)}</div>
           ${q.image ? `<div class="q-image-wrap"><img src="${q.image.startsWith('/') ? '.' + q.image : q.image}" alt="Hình minh họa" /></div>` : ''}
@@ -1088,9 +1074,8 @@ const app = {
       if (!q) return '';
       return `
         <div class="preview-q-row">
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:0.78rem;color:var(--text-muted);">
+          <div style="display:flex;align-items:center;margin-bottom:4px;font-size:0.78rem;color:var(--text-muted);">
             <span><b>Câu cố định #${idx + 1}</b> • Chủ đề: ${q.topic}</span>
-            <span>Nguồn gốc: ${q.source} (Câu ${q.num})</span>
           </div>
           <div style="font-weight:700;margin-bottom:6px;">${this.escapeHtml(q.question)}</div>
           <div style="font-size:0.83rem;color:var(--success);font-weight:600;">
@@ -1181,7 +1166,7 @@ const app = {
     const filtered = pool.filter(q => {
       if (topicFilter !== 'all' && q.topic !== topicFilter) return false;
       if (!keyword) return true;
-      const haystack = `${q.question} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.explanation} ${q.source} ${q.topic}`.toLowerCase();
+      const haystack = `${q.question} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.explanation} ${q.topic}`.toLowerCase();
       return haystack.includes(keyword);
     });
 
@@ -1204,7 +1189,6 @@ const app = {
         <div class="review-item item-correct">
           <div class="ri-top">
             <span class="q-topic-tag">#${idx + 1} • ${catTag} • ${q.topic}</span>
-            <span class="q-source-tag">Nguồn: ${q.source} • Câu ${q.num}</span>
           </div>
           <div class="ri-qtitle">${this.escapeHtml(q.question)}</div>
           ${q.image ? `<div class="q-image-wrap"><img src="${q.image.startsWith('/') ? '.' + q.image : q.image}" alt="Hình minh họa" /></div>` : ''}
